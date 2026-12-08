@@ -129,7 +129,7 @@ function Intro({
   const [busy, setBusy] = useState(false);
   const begin = () => {
     setBusy(true);
-    api.start().then(
+    api.start(pc.date).then(
       (r) => onStart(r.state),
       (e: unknown) => {
         setBusy(false);
@@ -155,7 +155,10 @@ function Intro({
           {pc.itemEmoji} Missing: {pc.item}
         </span>
       </section>
-      <section className="al-card al-scene-wrap">
+      <section className="al-photo al-scene-wrap">
+        <div className="al-tape" aria-hidden>
+          <span>CRIME SCENE · DO NOT CROSS · CRIME SCENE</span>
+        </div>
         <Scene pc={pc} compact />
         <div className="al-lineup" aria-label="The suspects">
           {pc.suspects.map((s) => (
@@ -187,9 +190,13 @@ function Intro({
       <button
         className="al-btn al-btn--red al-btn--wide"
         onClick={begin}
-        disabled={busy}
+        disabled={busy || !data.username}
       >
-        {busy ? 'Opening…' : 'Open the case 🔎'}
+        {!data.username
+          ? 'Log in to Reddit to play'
+          : busy
+            ? 'Opening…'
+            : 'Open the case 🔎'}
       </button>
       <p className="al-muted al-center">
         {data.closedCount > 0
@@ -281,7 +288,7 @@ function Play({
 
   const hint = () => {
     setBusy(true);
-    api.hint().then(
+    api.hint(pc.date).then(
       (r) => {
         setBusy(false);
         setState(r.state);
@@ -297,7 +304,7 @@ function Play({
 
   const accuse = (id: string) => {
     setBusy(true);
-    api.accuse(id).then(
+    api.accuse(pc.date, id).then(
       (r) => {
         setBusy(false);
         const name = pc.suspects.find((s) => s.id === id)?.name ?? 'They';
@@ -380,7 +387,10 @@ function Play({
         </span>
       </section>
 
-      <section className="al-card al-scene-wrap">
+      <section className="al-photo al-scene-wrap">
+        <div className="al-tape" aria-hidden>
+          <span>CRIME SCENE · DO NOT CROSS · CRIME SCENE</span>
+        </div>
         <Scene
           pc={pc}
           placed={notes.placed}
@@ -405,7 +415,7 @@ function Play({
         </div>
       </section>
 
-      <section className="al-card">
+      <section className="al-cork">
         <div className="al-section-title">
           <h2>Suspects</h2>
           <span>Tap one to inspect</span>
@@ -605,7 +615,7 @@ function Results({
 
   const comment = () => {
     setSharing(true);
-    api.share().then(
+    api.share(pc.date).then(
       () => {
         setSharing(false);
         setShared(true);
@@ -642,7 +652,7 @@ function Results({
           {solved ? rankTitle(st.score ?? 0, true) : 'The thief got away'}
         </h1>
         {thief && (
-          <div className="al-mugshot">
+          <div className="al-mugshot" data-name={thief.name.toUpperCase()}>
             <Portrait s={thief} size={116} />
           </div>
         )}
@@ -699,7 +709,7 @@ function Results({
       </section>
 
       {rv && (
-        <section className="al-card al-scene-wrap">
+        <section className="al-photo al-scene-wrap">
           <div className="al-section-title" style={{ padding: '6px 6px 0' }}>
             <h2>What really happened</h2>
           </div>
@@ -780,7 +790,7 @@ function Results({
       )}
 
       {sm && sm.top.length > 0 && (
-        <section className="al-card">
+        <section className="al-card al-pad">
           <div className="al-section-title">
             <h2>Top detectives</h2>
             <span>Points, then speed</span>

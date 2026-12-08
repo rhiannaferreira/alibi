@@ -188,21 +188,18 @@ export const mockApi: Api = {
     };
     return wait(res, 350);
   },
-  async start() {
-    const date = mockDate();
+  async start(date) {
     const p = start(load(date), Date.now());
     save(date, p);
     return wait({ status: 'ok', state: toState(caseForDate(date), p) });
   },
-  async hint() {
-    const date = mockDate();
+  async hint(date) {
     const cf = caseForDate(date);
     const p = wrapRule(() => unlock(cf, load(date), Date.now()));
     save(date, p);
     return wait({ status: 'ok', state: toState(cf, p) }, 450);
   },
-  async accuse(suspectId) {
-    const date = mockDate();
+  async accuse(date, suspectId) {
     const cf = caseForDate(date);
     const r = wrapRule(() => accuse(cf, load(date), suspectId, Date.now()));
     save(date, r.play);

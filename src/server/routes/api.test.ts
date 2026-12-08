@@ -77,3 +77,40 @@ test('rejects bad accusations', async () => {
   const r2 = await post('/case/accuse', {});
   expect(r2.status).toBe(400);
 });
+
+test('a case opened before midnight is still the one you finish after midnight', async () => {
+  const realNow = Date.now;
+  try {
+    // 23:59 UTC on day 1: open case #1
+    Date.now = () => Date.parse('2026-12-08T23:59:00Z');
+    const t = await json<TodayResponse>(await api.request('/case/today'));
+    expect(t.case.number).toBe(1);
+    await post('/case/start', { date: t.case.date });
+
+    // 00:01 UTC on day 2: accuse in case #1, not today's case #2
+    Date.now = () => Date.parse('2026-12-09T00:01:00Z');
+    const cf1 = caseForDate('2026-12-08');
+    const r = await json<AccuseResponse>(
+      await post('/case/accuse', {
+        date: '2026-12-08',
+        suspectId: thiefId(cf1),
+      })
+    );
+    expect(r.correct).toBe(true);
+    const today = await json<TodayResponse>(await api.request('/case/today'));
+    expect(today.case.number).toBe(2);
+    expect(today.state.status).toBe('new');
+
+    // future dates are ignored (falls back to today's case)
+    const cf2 = caseForDate('2026-12-09');
+    const f = await json<AccuseResponse>(
+      await post('/case/accuse', {
+        date: '2026-12-25',
+        suspectId: thiefId(cf2),
+      })
+    );
+    expect(f.correct).toBe(true);
+  } finally {
+    Date.now = realNow;
+  }
+});

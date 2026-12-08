@@ -3,16 +3,9 @@
   "compilerOptions": {
     "outDir": "../dist/types/gen",
     "tsBuildInfoFile": "../dist/types/gen/tsconfig.tsbuildinfo",
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "rootDir": ".."
   },
-  "include": [
-    "./generate-cases.ts",
-    "../src/shared/**/*"
-  ],
-  "exclude": [
-    "../src/shared/**/*.test.ts"
-  ]
+  "include": ["./generate-cases.ts", "../src/shared/**/*"],
+  "exclude": ["../src/shared/**/*.test.ts"]
 }

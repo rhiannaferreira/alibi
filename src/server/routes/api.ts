@@ -2,7 +2,6 @@ import { Hono, type Context } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import { context, reddit, redis } from '@devvit/web/server';
 import type {
-  AccuseRequest,
   AccuseResponse,
   ApiErrorBody,
   ShareResponse,
@@ -14,6 +13,8 @@ import {
   caseForDate,
   dateKey,
   emptyPlay,
+  isDateKey,
+  LAUNCH_DATE,
   nextCaseAt,
   publicCase,
   reveal,
@@ -67,14 +68,34 @@ const handle =
  * The case a request is about. Posts carry their date in postData so an old
  * post keeps showing its own case; otherwise it's today's (UTC).
  */
+const validDate = (d: unknown, now: number): d is string =>
+  typeof d === 'string' &&
+  isDateKey(d) &&
+  d >= LAUNCH_DATE &&
+  d <= dateKey(now);
+
 const caseDate = (now: number): string => {
-  const d = context.postData?.date;
-  return typeof d === 'string' &&
-    /^\d{4}-\d{2}-\d{2}$/.test(d) &&
-    d <= dateKey(now)
-    ? d
-    : dateKey(now);
+  const d: unknown = context.postData?.date;
+  return validDate(d, now) ? d : dateKey(now);
 };
+
+/**
+ * POSTs name the case they're about, so a case opened at 23:59 UTC is still
+ * the one you're accusing in at 00:01. Only today's or past cases are allowed.
+ */
+async function bodyDate(
+  c: Context,
+  now: number
+): Promise<{ date: string; body: Record<string, unknown> }> {
+  let body: Record<string, unknown> = {};
+  try {
+    const j: unknown = await c.req.json();
+    if (j && typeof j === 'object') body = j as Record<string, unknown>;
+  } catch {
+    // empty or invalid body: fall back to the post's case
+  }
+  return { date: validDate(body.date, now) ? body.date : caseDate(now), body };
+}
 
 /** One request at a time per player and case, so double taps can't double-count. */
 async function withLock<T>(key: string, fn: () => Promise<T>): Promise<T> {
@@ -121,7 +142,7 @@ api.post(
   '/case/start',
   handle(async (c) => {
     const now = Date.now();
-    const date = caseDate(now);
+    const { date } = await bodyDate(c, now);
     const viewer = await requireViewer();
     const cf = caseForDate(date);
     let play = await loadPlay(date, viewer.userId);
@@ -137,7 +158,7 @@ api.post(
   '/case/hint',
   handle(async (c) => {
     const now = Date.now();
-    const date = caseDate(now);
+    const { date } = await bodyDate(c, now);
     const viewer = await requireViewer();
     const cf = caseForDate(date);
     const play = await withLock(K.play(date, viewer.userId), async () => {
@@ -162,14 +183,8 @@ api.post(
   '/case/accuse',
   handle(async (c) => {
     const now = Date.now();
-    const date = caseDate(now);
+    const { date, body } = await bodyDate(c, now);
     const viewer = await requireViewer();
-    let body: Partial<AccuseRequest> = {};
-    try {
-      body = (await c.req.json()) as Partial<AccuseRequest>;
-    } catch {
-      // handled below
-    }
     if (typeof body.suspectId !== 'string')
       throw new AppError('BAD_REQUEST', 'Pick a suspect first');
     const suspectId = body.suspectId;
@@ -198,7 +213,7 @@ api.post(
   '/case/share',
   handle(async (c) => {
     const now = Date.now();
-    const date = caseDate(now);
+    const { date } = await bodyDate(c, now);
     const viewer = await requireViewer();
     const cf = caseForDate(date);
     const play = await loadPlay(date, viewer.userId);

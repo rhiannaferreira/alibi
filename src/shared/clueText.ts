@@ -66,7 +66,10 @@ export function clueText(ctx: Ctx, c: Clue): string {
         ? `${W(c.who)} was not ${spotText(ctx, c.spot)}.`
         : `${W(c.who)} was ${spotText(ctx, c.spot)}.`;
     case 'region':
-      return `${W(c.who)} was ${c.not ? 'not ' : ''}${regionText(ctx, c.region)}.`;
+      if (!c.not) return `${W(c.who)} was ${regionText(ctx, c.region)}.`;
+      return c.region === 'end'
+        ? `${W(c.who)} was not at either end.`
+        : `${W(c.who)} was not ${regionText(ctx, c.region).replace('one of ', '')}.`;
     case 'nextTo':
       return c.not
         ? `${W(c.a)} was not next to ${w(c.b)}.`

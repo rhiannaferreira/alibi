@@ -84,7 +84,16 @@ export interface Scene {
 }
 
 export type SceneTheme =
-  'theater' | 'bus' | 'beach' | 'wedding' | 'gate' | 'campfire' | 'pool';
+  | 'theater'
+  | 'bus'
+  | 'beach'
+  | 'wedding'
+  | 'gate'
+  | 'campfire'
+  | 'pool'
+  | 'diner'
+  | 'library'
+  | 'subway';
 
 export interface CaseFile {
   /** Stable id, never shown. */

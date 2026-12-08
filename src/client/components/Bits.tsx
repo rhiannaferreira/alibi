@@ -36,9 +36,21 @@ export function Traits({ s }: { s: Suspect }) {
         <i className="al-dot" style={{ background: SHIRT[s.color] }} />
         {s.color}
       </span>
-      {s.hat && <span className="al-trait">🎩 hat</span>}
-      {s.glasses && <span className="al-trait">👓 glasses</span>}
-      {s.scarf && <span className="al-trait">🧣 scarf</span>}
+      {s.hat && (
+        <span className="al-trait" title="hat">
+          🎩<b className="al-trait__label"> hat</b>
+        </span>
+      )}
+      {s.glasses && (
+        <span className="al-trait" title="glasses">
+          👓<b className="al-trait__label"> glasses</b>
+        </span>
+      )}
+      {s.scarf && (
+        <span className="al-trait" title="scarf">
+          🧣<b className="al-trait__label"> scarf</b>
+        </span>
+      )}
     </span>
   );
 }
@@ -64,6 +76,7 @@ export function SuspectCard({
       aria-pressed={picked}
       aria-label={`${s.name}${alibi ? ', has an alibi' : cleared ? ', crossed off' : ''}`}
     >
+      <i className="al-pin" aria-hidden />
       <Portrait s={s} size={64} dim={Boolean(cleared || alibi)} />
       {cleared && !alibi && (
         <svg className="al-suspect__x" viewBox="0 0 72 72" aria-hidden>

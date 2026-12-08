@@ -17,6 +17,33 @@
     format('woff2-variations');
 }
 
+@font-face {
+  font-family: 'Special Elite';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../assets/fonts/special-elite-latin-400-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../assets/fonts/courier-prime-latin-400-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('../assets/fonts/courier-prime-latin-700-normal.woff2')
+    format('woff2');
+}
+
 /* ==========================================================================
    Alibi: a case file on a desk. Manila paper, navy ink, a red stamp.
    ========================================================================== */
@@ -1222,5 +1249,775 @@ button {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Detective's desk theme. Layered on top of the base styles above:
+   a walnut desk under a lamp, a manila case file with a paper clip, crime
+   scene polaroids, a corkboard of pinned suspects and typewritten clues.
+   ========================================================================== */
+
+:root {
+  --type: 'Special Elite', 'Courier Prime', 'Courier New', monospace;
+  --mono: 'Courier Prime', 'Courier New', ui-monospace, monospace;
+  --wood: #3a2618;
+  --wood-2: #4a3020;
+  --brass: #d8b46a;
+  --cork: #c79a62;
+  --paper: #fdfaf2;
+  --red: #c8302a;
+  --red-deep: #8f1d18;
+  --pop: 0 5px 0 var(--red-deep), 0 14px 26px -10px rgba(0, 0, 0, 0.6);
+}
+
+body {
+  color: var(--ink);
+  background-color: var(--wood);
+  background-image:
+    radial-gradient(
+      900px 520px at 50% -120px,
+      rgba(255, 214, 140, 0.38),
+      transparent 70%
+    ),
+    radial-gradient(
+      1400px 900px at 50% 120%,
+      rgba(0, 0, 0, 0.55),
+      transparent 60%
+    ),
+    repeating-linear-gradient(
+      93deg,
+      rgba(255, 255, 255, 0.025) 0 2px,
+      transparent 2px 9px,
+      rgba(0, 0, 0, 0.05) 9px 11px,
+      transparent 11px 23px
+    ),
+    linear-gradient(180deg, var(--wood-2), var(--wood));
+  background-size: auto;
+  background-attachment: fixed;
+}
+
+/* ---------- header on the desk ---------- */
+
+.al-logo {
+  color: #fdf3dc;
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.al-logo__mark {
+  background: var(--red);
+  box-shadow: 0 3px 0 var(--red-deep);
+}
+
+.al-logo small {
+  font-family: var(--type);
+  color: var(--brass);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+
+.al-pill {
+  background: #f6ecd6;
+  border: 0;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.al-pill--score {
+  background: var(--red);
+  color: #fff;
+}
+
+/* ---------- the case file ---------- */
+
+.al-folder {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 40%),
+    var(--manila);
+  border-radius: 4px 14px 14px 14px;
+  box-shadow:
+    0 2px 0 #c9a961,
+    0 4px 0 #e8d29e,
+    0 6px 0 #c9a961,
+    0 22px 40px -18px rgba(0, 0, 0, 0.8);
+  border: 0;
+  padding: 22px 18px 18px;
+}
+
+.al-folder::before {
+  font-family: var(--type);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  border: 0;
+  color: #6b4d17;
+}
+
+/* paper clip */
+.al-folder::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  right: 34px;
+  width: 18px;
+  height: 58px;
+  border: 3px solid #9aa3ad;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 3px transparent;
+  background: linear-gradient(#9aa3ad, #9aa3ad) center 8px / 3px 34px no-repeat;
+  transform: rotate(8deg);
+  opacity: 0.95;
+}
+
+.al-folder h1 {
+  font-family: var(--type);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #23180c;
+}
+
+.al-story {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: #3b2f1e;
+}
+
+.al-details summary {
+  font-family: var(--type);
+  letter-spacing: 0.04em;
+}
+
+.al-item {
+  background: #fffdf6;
+  border: 0;
+  border-left: 6px solid var(--red);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--red-deep);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+/* ---------- generic paper sheet ---------- */
+
+.al-card {
+  background: var(--paper);
+  border: 0;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.15),
+    0 18px 30px -16px rgba(0, 0, 0, 0.75);
+}
+
+.al-section-title h2 {
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.al-section-title span {
+  font-family: var(--mono);
+  font-weight: 400;
+}
+
+/* ---------- crime scene polaroid ---------- */
+
+.al-photo {
+  position: relative;
+  background: #fbfbf7;
+  padding: 12px 12px 14px;
+  border-radius: 3px;
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.2),
+    0 24px 36px -18px rgba(0, 0, 0, 0.85);
+  transform: rotate(-0.6deg);
+}
+
+.al-photo::before,
+.al-photo::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  width: 92px;
+  height: 24px;
+  background: rgba(240, 228, 190, 0.78);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.al-photo::before {
+  left: 14px;
+  transform: rotate(-6deg);
+}
+
+.al-photo::after {
+  right: 14px;
+  transform: rotate(5deg);
+}
+
+.al-photo .al-scene {
+  border-radius: 2px;
+}
+
+.al-photo .al-section-title h2 {
+  font-size: 18px;
+}
+
+.al-scene-help {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.al-tape {
+  display: block;
+  margin: -2px -12px 10px;
+  padding: 5px 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f2c318 0 22px,
+    #1d1d1d 22px 44px
+  );
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--type);
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  color: #1d1d1d;
+  text-align: center;
+}
+
+.al-tape span {
+  background: #f2c318;
+  padding: 1px 10px;
+}
+
+/* ---------- corkboard of suspects ---------- */
+
+.al-cork {
+  position: relative;
+  border-radius: 10px;
+  padding: 16px 12px 14px;
+  background-color: var(--cork);
+  background-image:
+    radial-gradient(rgba(90, 55, 20, 0.35) 1px, transparent 1.6px),
+    radial-gradient(rgba(255, 240, 200, 0.25) 1px, transparent 1.6px);
+  background-size:
+    7px 7px,
+    11px 11px;
+  background-position:
+    0 0,
+    3px 5px;
+  border: 10px solid #6e4a2b;
+  box-shadow:
+    inset 0 0 18px rgba(60, 30, 5, 0.45),
+    0 22px 36px -18px rgba(0, 0, 0, 0.85);
+}
+
+.al-cork .al-section-title {
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.al-cork .al-section-title h2 {
+  background: var(--paper);
+  padding: 4px 16px 2px;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.al-cork .al-section-title span {
+  display: none;
+}
+
+.al-suspect {
+  background: #fbfbf7;
+  border: 0;
+  border-radius: 2px;
+  padding: 8px 5px 8px;
+  box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.al-suspect:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+.al-suspect:nth-child(even) {
+  transform: rotate(1.8deg);
+}
+
+.al-suspect:hover {
+  transform: rotate(0) translateY(-3px);
+}
+
+.al-suspect.is-picked {
+  transform: rotate(0) scale(1.06);
+  border: 0;
+  box-shadow:
+    0 0 0 3px var(--red),
+    0 10px 18px -4px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+.al-suspect.is-alibi {
+  background: #eef8f1;
+}
+
+.al-suspect svg[role='img'] {
+  border-radius: 2px;
+}
+
+.al-pin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #ff8a80,
+    var(--red) 55%,
+    var(--red-deep)
+  );
+  box-shadow: 0 3px 3px rgba(0, 0, 0, 0.45);
+  z-index: 3;
+}
+
+.al-suspect__name {
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+.al-trait {
+  font-family: var(--mono);
+  font-weight: 700;
+  background: #f1ece0;
+}
+
+.al-stamp-mini {
+  font-family: var(--type);
+  font-weight: 400;
+  top: 40px;
+  border-width: 3px;
+  font-size: 13px;
+}
+
+.al-blurb {
+  background: var(--paper);
+  font-family: var(--mono);
+  border-radius: 2px;
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.5);
+  color: #2d2618;
+  transform: rotate(-0.4deg);
+}
+
+.al-cork .al-link {
+  color: var(--red-deep);
+}
+
+/* ---------- clues: index cards and sticky notes ---------- */
+
+.al-clue {
+  border: 0;
+  border-radius: 2px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 38px,
+      rgba(200, 48, 42, 0.45) 38px 40px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 25px,
+      rgba(60, 110, 200, 0.22) 25px 26px
+    ),
+    #fffef9;
+  background-position:
+    0 0,
+    0 6px,
+    0 0;
+  box-shadow: 0 3px 8px -3px rgba(0, 0, 0, 0.35);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 26px;
+  padding: 8px 12px 8px 8px;
+  color: #1c1a2e;
+}
+
+.al-clue__n {
+  background: transparent;
+  color: var(--red);
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: 17px;
+  width: 26px;
+  margin-right: 6px;
+}
+
+.al-clue.is-done .al-clue__text {
+  text-decoration-color: var(--red);
+}
+
+.al-clue--hint {
+  background: #fff3a6;
+  border: 0;
+  transform: rotate(-0.5deg);
+  box-shadow: 0 6px 10px -4px rgba(0, 0, 0, 0.35);
+}
+
+.al-clue--hint .al-clue__n {
+  background: transparent;
+}
+
+.al-clue--skipped {
+  border: 0;
+  opacity: 0.55;
+}
+
+.al-hint-row p {
+  font-family: var(--mono);
+}
+
+/* ---------- buttons ---------- */
+
+.al-btn {
+  font-family: var(--type);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  border-radius: 8px;
+}
+
+.al-btn--red {
+  background: var(--red);
+}
+
+.al-btn--ink {
+  background: #23180c;
+  box-shadow:
+    0 5px 0 #000,
+    0 14px 26px -10px rgba(0, 0, 0, 0.6);
+}
+
+.al-btn--ghost {
+  border-radius: 8px;
+}
+
+.al-btn--hint {
+  background: #fff3a6;
+  border: 0;
+  box-shadow: 0 3px 0 #d8c150;
+  font-family: var(--type);
+}
+
+.al-btn--hint.is-confirm {
+  background: #ffe55c;
+}
+
+.al-link {
+  font-family: var(--mono);
+}
+
+/* ---------- accuse bar ---------- */
+
+.al-accuse {
+  background: rgba(35, 24, 12, 0.94);
+  border: 0;
+  border-radius: 14px;
+  color: #fdf3dc;
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.85);
+}
+
+.al-accuse__who {
+  color: #d9c9a8;
+  font-family: var(--mono);
+}
+
+.al-accuse__who strong {
+  color: #fff;
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: 18px;
+}
+
+.al-tries i {
+  background: #fdf3dc;
+}
+
+/* ---------- sheet + toast ---------- */
+
+.al-sheet {
+  background: var(--paper);
+  border-top: 6px solid var(--manila-2);
+}
+
+.al-sheet h3 {
+  font-family: var(--type);
+  font-weight: 400;
+}
+
+.al-sheet p {
+  font-family: var(--mono);
+}
+
+.al-sheet__opt {
+  font-family: var(--type);
+  font-weight: 400;
+  border-radius: 6px;
+}
+
+.al-toast {
+  font-family: var(--type);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  background: #23180c;
+  border-radius: 6px;
+}
+
+.al-toast--good {
+  background: var(--good);
+}
+
+.al-toast--bad {
+  background: var(--red);
+}
+
+/* ---------- intro ---------- */
+
+.al-how div {
+  background: var(--paper);
+  border: 0;
+  border-radius: 2px;
+  font-family: var(--mono);
+  color: #3b2f1e;
+  box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.7);
+}
+
+.al-how div:nth-child(1) {
+  transform: rotate(-1deg);
+}
+
+.al-how div:nth-child(3) {
+  transform: rotate(1deg);
+}
+
+.al-how b {
+  font-family: var(--type);
+  font-weight: 400;
+}
+
+.al-muted {
+  color: #cdbb98;
+  font-family: var(--mono);
+  font-weight: 400;
+}
+
+.al-card .al-muted,
+.al-photo .al-muted {
+  color: var(--ink-3);
+}
+
+.al-lineup {
+  margin-top: 12px;
+}
+
+.al-lineup svg {
+  margin: 0 -3px;
+}
+
+/* ---------- results ---------- */
+
+.al-verdict h1 {
+  font-family: var(--type);
+  font-weight: 400;
+}
+
+.al-verdict p {
+  font-family: var(--mono);
+}
+
+.al-stamp {
+  font-family: var(--type);
+  font-weight: 400;
+  border-width: 5px;
+  border-radius: 6px;
+  font-size: 26px;
+  padding: 6px 18px 3px;
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+}
+
+.al-mugshot {
+  padding: 10px 26px 0;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 13px,
+      rgba(31, 35, 64, 0.22) 13px 14px
+    ),
+    #e9e6dc;
+  border-radius: 4px;
+}
+
+.al-mugshot svg {
+  border-radius: 4px;
+  box-shadow: none;
+  display: block;
+}
+
+.al-mugshot::after {
+  content: attr(data-name);
+  display: block;
+  margin: 0 -26px;
+  padding: 4px 0 2px;
+  background: #1d1d1d;
+  color: #fff;
+  font-family: var(--type);
+  letter-spacing: 0.2em;
+  font-size: 15px;
+}
+
+.al-stat {
+  border: 0;
+  border-radius: 2px;
+  background: #f4efe3;
+}
+
+.al-stat b {
+  font-family: var(--type);
+  font-weight: 400;
+}
+
+.al-stat span {
+  font-family: var(--mono);
+}
+
+.al-share {
+  font-family: var(--mono);
+  border-radius: 2px;
+  background: #fffef9;
+}
+
+.al-bar {
+  font-family: var(--mono);
+}
+
+.al-bar__fill {
+  background: #8a7a5c;
+}
+
+.al-bar.is-me .al-bar__fill {
+  background: var(--red);
+}
+
+.al-pad {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 30px,
+      rgba(200, 48, 42, 0.45) 30px 32px,
+      transparent 32px
+    ),
+    #fff8c9;
+}
+
+.al-pad .al-board li {
+  background: transparent;
+  border-bottom: 1px solid rgba(60, 110, 200, 0.3);
+  border-radius: 0;
+  font-family: var(--mono);
+}
+
+.al-pad .al-board li.is-me {
+  background: rgba(200, 48, 42, 0.12);
+  outline: 0;
+}
+
+.al-board__rank,
+.al-board__score {
+  font-family: var(--type);
+  font-weight: 400;
+}
+
+/* ---------- splash ---------- */
+
+.al-splash .al-splash__title {
+  font-family: var(--type);
+  font-weight: 400;
+  color: #fdf3dc;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.al-splash__q {
+  color: #e6d6b6;
+  font-family: var(--mono);
+}
+
+.al-splash__photo {
+  background: #fbfbf7;
+  padding: 8px;
+  border-radius: 3px;
+  transform: rotate(-0.8deg);
+  box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.85);
+  min-height: 0;
+  max-height: 100%;
+  display: flex;
+}
+
+.al-loading {
+  color: #e6d6b6;
+  font-family: var(--type);
+}
+
+.al-dev > button {
+  background: #000a;
+}
+
+.al-trait__label {
+  font-weight: inherit;
+}
+
+.al-logo small,
+.al-pill {
+  white-space: nowrap;
+}
+
+.al-pills {
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 520px) {
+  .al-trait__label {
+    display: none;
+  }
+  .al-logo {
+    font-size: 22px;
+    letter-spacing: 0.08em;
+  }
+  .al-logo small {
+    font-size: 11px;
+  }
+  .al-pill {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  .al-suspect {
+    padding: 7px 3px;
+  }
+  .al-clue {
+    font-size: 15px;
   }
 }

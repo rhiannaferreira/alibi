@@ -47,16 +47,16 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
 
 export interface Api {
   today(): Promise<TodayResponse>;
-  start(): Promise<StateResponse>;
-  hint(): Promise<StateResponse>;
-  accuse(suspectId: string): Promise<AccuseResponse>;
-  share(): Promise<ShareResponse>;
+  start(date: string): Promise<StateResponse>;
+  hint(date: string): Promise<StateResponse>;
+  accuse(date: string, suspectId: string): Promise<AccuseResponse>;
+  share(date: string): Promise<ShareResponse>;
 }
 
 export const httpApi: Api = {
   today: () => request('/api/case/today'),
-  start: () => request('/api/case/start', {}),
-  hint: () => request('/api/case/hint', {}),
-  accuse: (suspectId) => request('/api/case/accuse', { suspectId }),
-  share: () => request('/api/case/share', {}),
+  start: (date) => request('/api/case/start', { date }),
+  hint: (date) => request('/api/case/hint', { date }),
+  accuse: (date, suspectId) => request('/api/case/accuse', { date, suspectId }),
+  share: (date) => request('/api/case/share', { date }),
 };

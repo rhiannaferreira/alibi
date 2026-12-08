@@ -59,17 +59,19 @@ function Splash() {
         </p>
       </div>
       <div className="al-splash__scene">
-        <Scene
-          pc={pc}
-          compact
-          {...(done && data.reveal
-            ? {
-                placed: data.reveal.seating,
-                highlight: data.reveal.thiefId,
-                solved: true,
-              }
-            : {})}
-        />
+        <div className="al-splash__photo">
+          <Scene
+            pc={pc}
+            compact
+            {...(done && data.reveal
+              ? {
+                  placed: data.reveal.seating,
+                  highlight: data.reveal.thiefId,
+                  solved: true,
+                }
+              : {})}
+          />
+        </div>
         <div className="al-lineup al-splash__lineup" aria-label="The suspects">
           {pc.suspects.map((s) => (
             <Portrait key={s.id} s={s} size={52} />

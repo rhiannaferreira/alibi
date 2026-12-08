@@ -484,6 +484,144 @@ function Backdrop({ theme }: { theme: SceneTheme }) {
         </g>
       </>
     ),
+    diner: (
+      <>
+        <rect width={W} height={H} fill="#f6efe2" />
+        <rect x={0} y={0} width={W} height={120} fill="#2f8f83" />
+        {[...Array(10).keys()].map((i) => (
+          <g key={i}>
+            <rect
+              x={20 + i * 100}
+              y={16}
+              width={70}
+              height={56}
+              rx={8}
+              fill="#d8f1ec"
+            />
+            <circle
+              cx={55 + i * 100}
+              cy={44}
+              r={14}
+              fill={['#ffb5a7', '#ffd166', '#cdb4db'][i % 3]}
+            />
+          </g>
+        ))}
+        <rect x={0} y={84} width={W} height={36} fill="#e5484d" />
+        <text
+          x={500}
+          y={110}
+          textAnchor="middle"
+          fontSize={26}
+          fontWeight={700}
+          fill="#fff"
+          fontFamily="Fredoka Variable, system-ui"
+          letterSpacing="6"
+        >
+          STARLIGHT DINER
+        </text>
+        <rect x={0} y={120} width={W} height={46} fill="#c7ccd4" />
+        <rect x={0} y={160} width={W} height={10} fill="#9aa3ad" />
+        {[...Array(13).keys()].map((i) => (
+          <rect
+            key={i}
+            x={i * 80}
+            y={H - 70}
+            width={40}
+            height={35}
+            fill="#1f2340"
+            opacity={0.85}
+          />
+        ))}
+        {[...Array(13).keys()].map((i) => (
+          <rect
+            key={i}
+            x={i * 80 + 40}
+            y={H - 35}
+            width={40}
+            height={35}
+            fill="#1f2340"
+            opacity={0.85}
+          />
+        ))}
+      </>
+    ),
+    library: (
+      <>
+        <rect width={W} height={H} fill="#e9dcc3" />
+        <rect x={0} y={0} width={W} height={140} fill="#5b3a24" />
+        {[0, 1].map((row) =>
+          [...Array(40).keys()].map((i) => (
+            <rect
+              key={`${row}-${i}`}
+              x={10 + i * 25 + (row ? 8 : 0)}
+              y={14 + row * 62}
+              width={20}
+              height={50 - ((i * 7 + row * 3) % 14)}
+              transform={`translate(0 ${(i * 7 + row * 3) % 14})`}
+              fill={
+                [
+                  '#c0392b',
+                  '#2f6f8f',
+                  '#e0a526',
+                  '#2e8b57',
+                  '#7d4ca3',
+                  '#d35400',
+                ][(i + row) % 6]
+              }
+              rx={2}
+            />
+          ))
+        )}
+        <rect x={0} y={64} width={W} height={8} fill="#3d2414" />
+        <rect x={0} y={126} width={W} height={14} fill="#3d2414" />
+        <rect
+          x={0}
+          y={H - 60}
+          width={W}
+          height={60}
+          fill="#b5413b"
+          opacity={0.5}
+        />
+      </>
+    ),
+    subway: (
+      <>
+        <rect width={W} height={H} fill="#d9dde3" />
+        <rect x={0} y={0} width={W} height={130} fill="#c2c8d0" />
+        {[0, 1, 2, 3].map((i) => (
+          <g key={i}>
+            <rect
+              x={40 + i * 240}
+              y={14}
+              width={200}
+              height={92}
+              rx={20}
+              fill="#1b2233"
+            />
+            <path
+              d={`M${60 + i * 240} 90 L${110 + i * 240} 30 M${130 + i * 240} 96 L${170 + i * 240} 46`}
+              stroke="#ffffff22"
+              strokeWidth={10}
+            />
+          </g>
+        ))}
+        <rect x={0} y={112} width={W} height={18} fill="#f2b51d" />
+        <rect x={0} y={130} width={W} height={10} fill="#8a93a0" />
+        <path d={`M0 150 H${W}`} stroke="#aab2bd" strokeWidth={6} />
+        {[...Array(9).keys()].map((i) => (
+          <path
+            key={i}
+            d={`M${60 + i * 110} 150 v26`}
+            stroke="#aab2bd"
+            strokeWidth={4}
+          />
+        ))}
+        <rect x={0} y={H - 66} width={W} height={66} fill="#5c6675" />
+        {[...Array(26).keys()].map((i) => (
+          <circle key={i} cx={20 + i * 40} cy={H - 33} r={3} fill="#4b5462" />
+        ))}
+      </>
+    ),
   };
   return (
     <g>
@@ -671,6 +809,74 @@ function SpotShape({
           <rect x={-90} y={10} width={180} height={34} rx={14} fill="#205f5d" />
           <rect x={-100} y={-20} width={20} height={60} rx={8} fill="#1f5c5a" />
           <rect x={80} y={-20} width={20} height={60} rx={8} fill="#1f5c5a" />
+        </g>
+      );
+    case 'diner':
+      return (
+        <g transform={`translate(${x} ${y})`}>
+          <rect x={-8} y={-10} width={16} height={110} fill="#9aa3ad" />
+          <ellipse cx={0} cy={100} rx={50} ry={12} fill="#9aa3ad" />
+          <ellipse cx={0} cy={-20} rx={76} ry={64} fill="#b8262c" />
+          <ellipse cx={0} cy={-26} rx={64} ry={52} fill="#e5484d" />
+          <ellipse cx={-18} cy={-44} rx={24} ry={12} fill="#ffffff44" />
+        </g>
+      );
+    case 'library':
+      return (
+        <g transform={`translate(${x} ${y})`}>
+          <rect
+            x={-86}
+            y={-110}
+            width={172}
+            height={170}
+            rx={8}
+            fill="#8b5a36"
+          />
+          <rect
+            x={-78}
+            y={-102}
+            width={156}
+            height={154}
+            rx={6}
+            fill="#a06a40"
+          />
+          <rect
+            x={-40}
+            y={-90}
+            width={56}
+            height={40}
+            rx={3}
+            fill="#f6efe2"
+            transform="rotate(-8)"
+          />
+          <g transform="translate(52 -80)">
+            <path d="M-10 0 L10 0 L4 -26 L-4 -26 Z" fill="#2e8b57" />
+            <circle cx={0} cy={-30} r={10} fill="#ffe08a" opacity={0.7} />
+          </g>
+          <rect x={-60} y={60} width={120} height={40} rx={10} fill="#6b4226" />
+        </g>
+      );
+    case 'subway':
+      return (
+        <g transform={`translate(${x} ${y})`}>
+          <rect
+            x={-84}
+            y={-100}
+            width={168}
+            height={130}
+            rx={18}
+            fill="#e8743b"
+          />
+          <rect
+            x={-84}
+            y={-100}
+            width={168}
+            height={22}
+            rx={10}
+            fill="#cf5f2a"
+          />
+          <rect x={-90} y={24} width={180} height={52} rx={16} fill="#c4511f" />
+          <rect x={86} y={-110} width={10} height={210} rx={5} fill="#aab2bd" />
         </g>
       );
     case 'pool':
