@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useState, type MouseEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { requestExpandedMode } from '@devvit/web/client';
 import type { TodayResponse } from '../shared/api';
+import type { Mode } from '../shared/case';
 import './styles/global.css';
 import { api } from './api';
 import { Logo } from './components/Bits';
@@ -13,15 +14,22 @@ function Splash() {
   const [data, setData] = useState<TodayResponse | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    api.today().then(setData, () => setFailed(true));
+    api.today('easy').then(setData, () => setFailed(true));
   }, []);
 
-  const open = (e: MouseEvent<HTMLButtonElement>) => {
+  const open = (e: MouseEvent<HTMLButtonElement>, mode: Mode = 'easy') => {
+    try {
+      localStorage.setItem('alibi:mode', mode);
+    } catch {
+      // ignore
+    }
     try {
       requestExpandedMode(e.nativeEvent, 'game');
     } catch {
       // Outside Reddit (local dev): open the game page directly.
-      window.location.href = `game.html${window.location.search}`;
+      const q = new URLSearchParams(window.location.search);
+      q.set('mode', mode);
+      window.location.href = `game.html?${q.toString()}`;
     }
   };
 
@@ -79,14 +87,24 @@ function Splash() {
         </div>
       </div>
       <div className="al-splash__foot">
-        <button className="al-btn al-btn--red" onClick={open}>
+        <button className="al-btn al-btn--red" onClick={(e) => open(e)}>
           {done
             ? st.status === 'solved'
               ? `Solved: ${st.score} pts · See results`
               : 'See what happened'
             : st.status === 'playing'
               ? 'Back to the case 🔎'
-              : 'Open the case 🔎'}
+              : 'Easy case 🔎'}
+        </button>
+        <button
+          className="al-btn al-btn--ink al-splash__hard"
+          onClick={(e) => open(e, 'hard')}
+        >
+          {data.modes.hard === 'solved'
+            ? 'Hard ✓'
+            : data.modes.hard === 'playing'
+              ? 'Hard …'
+              : 'Hard 🔥'}
         </button>
       </div>
       <p className="al-muted al-center">

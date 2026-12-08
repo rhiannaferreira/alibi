@@ -3,10 +3,11 @@
  * The client never receives the solution or the text of locked clues until
  * the case is closed for that player.
  */
-import type { Scene, Suspect } from './case';
+import type { Mode, Scene, Suspect } from './case';
 
 export interface PublicCase {
   caseId: string;
+  mode: Mode;
   /** Case #N, counting from launch day. */
   number: number;
   /** UTC date key, YYYY-MM-DD. */
@@ -86,6 +87,8 @@ export interface TodayResponse {
   closedCount: number;
   /** When the next case opens (UTC midnight). */
   nextCaseAt: string;
+  /** Status of each mode of today's case, for the mode picker. */
+  modes: Record<Mode, CaseStatus>;
 }
 
 export interface StateResponse {

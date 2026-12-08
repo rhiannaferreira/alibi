@@ -1,3 +1,4 @@
+import type { Mode } from '../../shared/case';
 import type {
   AccuseResponse,
   ApiErrorBody,
@@ -46,11 +47,11 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
 }
 
 export interface Api {
-  today(): Promise<TodayResponse>;
-  start(date: string): Promise<StateResponse>;
-  hint(date: string): Promise<StateResponse>;
-  accuse(date: string, suspectId: string): Promise<AccuseResponse>;
-  share(date: string): Promise<ShareResponse>;
+  today(mode: Mode): Promise<TodayResponse>;
+  start(date: string, mode: Mode): Promise<StateResponse>;
+  hint(date: string, mode: Mode): Promise<StateResponse>;
+  accuse(date: string, mode: Mode, suspectId: string): Promise<AccuseResponse>;
+  share(date: string, mode: Mode): Promise<ShareResponse>;
 }
 
 export const httpApi: Api = {

@@ -2,8 +2,8 @@
  * Game rules shared by the server and the client's mock, so both score the
  * same way. Pure functions only: storage lives elsewhere.
  */
-import type { CaseFile } from './case';
-import { CASES } from './cases';
+import type { CaseFile, Mode } from './case';
+import { CASES, HARD_CASES } from './cases';
 import { clueText } from './clueText';
 import type { PlayerState, PublicCase, Reveal } from './api';
 
@@ -37,16 +37,20 @@ export const addDays = (date: string, n: number): string =>
 export const nextCaseAt = (now: number): string =>
   new Date(Math.floor(now / DAY) * DAY + DAY).toISOString();
 
-export function caseForDate(date: string): CaseFile {
+export const isMode = (m: unknown): m is Mode => m === 'easy' || m === 'hard';
+
+export function caseForDate(date: string, mode: Mode = 'easy'): CaseFile {
+  const list = mode === 'hard' ? HARD_CASES : CASES;
   const n = dayNumber(date);
-  const i = (((n - 1) % CASES.length) + CASES.length) % CASES.length;
-  return CASES[i]!;
+  const i = (((n - 1) % list.length) + list.length) % list.length;
+  return list[i]!;
 }
 
-export function publicCase(date: string): PublicCase {
-  const c = caseForDate(date);
+export function publicCase(date: string, mode: Mode = 'easy'): PublicCase {
+  const c = caseForDate(date, mode);
   return {
     caseId: `${date}:${c.id}`,
+    mode,
     number: dayNumber(date),
     date,
     title: c.title,
@@ -185,7 +189,7 @@ export const formatSeconds = (s: number): string =>
 
 /** Spoiler-free share text: clues, hints, misses, score and time. */
 export function shareText(
-  pc: Pick<PublicCase, 'number' | 'startClueCount' | 'extraClueCount'>,
+  pc: Pick<PublicCase, 'number' | 'startClueCount' | 'extraClueCount' | 'mode'>,
   state: PlayerState
 ): string {
   const solved = state.status === 'solved';
@@ -205,9 +209,10 @@ export function shareText(
           )
         )
       : 0;
+  const tag = `Alibi #${pc.number}${pc.mode === 'hard' ? ' (Hard)' : ''}`;
   const head = solved
-    ? `🕵️ Alibi #${pc.number}: cracked it! ${state.score} pts`
-    : `🕵️ Alibi #${pc.number}: the case went cold`;
+    ? `🕵️ ${tag}: cracked it! ${state.score} pts`
+    : `🕵️ ${tag}: the case went cold`;
   const hints =
     state.extrasUsed === 0
       ? 'no hints'

@@ -2157,3 +2157,235 @@ body {
 html {
   background-color: #2e1e12;
 }
+
+/* ---------- modes ---------- */
+
+.al-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: -4px;
+}
+
+.al-mode {
+  border: 0;
+  border-radius: 10px 10px 4px 4px;
+  padding: 8px 10px 7px;
+  background: rgba(246, 236, 214, 0.25);
+  color: #f6ecd6;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.al-mode b {
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+}
+
+.al-mode span {
+  font-family: var(--mono);
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.al-mode.is-on {
+  background: var(--manila);
+  color: #23180c;
+}
+
+.al-mode--hard.is-on {
+  background: #f3c3b5;
+}
+
+.al-folder--hard {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 40%), #f3c3b5;
+  box-shadow:
+    0 2px 0 #c98f7f,
+    0 4px 0 #f0d0c6,
+    0 6px 0 #c98f7f,
+    0 22px 40px -18px rgba(0, 0, 0, 0.8);
+}
+
+.al-folder--hard::before {
+  background: #f3c3b5;
+  color: var(--red-deep);
+}
+
+/* ---------- reveal ---------- */
+
+.al-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(60, 40, 20, 0.85),
+    rgba(10, 6, 2, 0.95)
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  perspective: 1200px;
+  animation: al-fade 0.25s ease;
+  cursor: pointer;
+}
+
+.al-reveal__card {
+  position: relative;
+  width: min(300px, 80vw);
+  height: 400px;
+  transform-style: preserve-3d;
+  animation: al-flip 1.1s cubic-bezier(0.5, 0, 0.2, 1) 0.35s both;
+}
+
+.al-reveal__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9);
+}
+
+.al-reveal__back {
+  background: var(--manila);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--type);
+  color: #6b4d17;
+}
+
+.al-reveal__back span {
+  letter-spacing: 0.3em;
+  font-size: 18px;
+}
+
+.al-reveal__back b {
+  font-weight: 400;
+  font-size: 64px;
+  color: #23180c;
+}
+
+.al-reveal__back i {
+  font-style: normal;
+  border: 3px solid var(--red);
+  color: var(--red);
+  padding: 4px 12px 1px;
+  letter-spacing: 0.2em;
+  transform: rotate(-8deg);
+  margin-top: 10px;
+}
+
+.al-reveal__front {
+  transform: rotateY(180deg);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.al-reveal__front .al-mugshot svg {
+  width: 150px;
+  height: 150px;
+}
+
+.al-reveal__line {
+  font-family: var(--type);
+  font-size: 19px;
+  margin-top: 14px;
+}
+
+.al-reveal__score {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-top: 6px;
+}
+
+.al-reveal__stamp {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  font-family: var(--type);
+  font-size: 46px;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  border: 6px solid var(--red);
+  border-radius: 8px;
+  padding: 4px 16px 0;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  mix-blend-mode: multiply;
+  animation: al-slam 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 1.5s both;
+}
+
+.al-reveal__stamp.is-cold {
+  font-size: 36px;
+  color: #3a5a8a;
+  border-color: #3a5a8a;
+}
+
+.al-reveal__tap {
+  font-family: var(--mono);
+  color: #d9c9a8;
+  font-size: 13px;
+  animation: al-fade 0.4s ease 2.2s both;
+}
+
+@keyframes al-flip {
+  from {
+    transform: rotateY(0) scale(0.85);
+  }
+  to {
+    transform: rotateY(180deg) scale(1);
+  }
+}
+
+@keyframes al-slam {
+  from {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(3);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(1);
+    opacity: 0.9;
+  }
+}
+
+.al-splash__foot .al-splash__hard {
+  flex: 0 0 auto;
+  min-width: 110px;
+}
+
+.al-suspects--6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 520px) {
+  .al-suspects--6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+}
+
+.al-reveal__front .al-reveal__stamp {
+  top: 63%;
+}
+
+.al-reveal__front .al-reveal__stamp {
+  top: 20%;
+  left: 68%;
+  font-size: 38px;
+}

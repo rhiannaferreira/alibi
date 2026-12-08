@@ -94,5 +94,13 @@ export function clueText(ctx: Ctx, c: Clue): string {
     }
     case 'thiefIs':
       return `The thief was ${traitPhrase(c.trait)}.`;
+    case 'between':
+      return `${W(c.who)} sat somewhere between ${w(c.a)} and ${w(c.b)}.`;
+    case 'countLeft': {
+      const who = traitPhrase(c.trait);
+      if (c.count === 0)
+        return `Nobody ${who} sat anywhere to the left of ${w(c.of)}.`;
+      return `Exactly ${NUM[c.count]} ${c.count === 1 ? 'person' : 'people'} ${who} sat to the left of ${w(c.of)}.`;
+    }
   }
 }

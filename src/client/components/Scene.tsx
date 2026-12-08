@@ -5,7 +5,10 @@ import { Portrait } from './Portrait';
 
 export const W = 1000;
 export const H = 430;
-export const spotX = (i: number) => 120 + i * 190;
+/** Spots are spread evenly; rows of six are drawn a little smaller. */
+export const spotX = (i: number, n = 5) =>
+  n === 5 ? 120 + i * 190 : 95 + (i * 810) / (n - 1);
+const spotScale = (n: number) => (n === 5 ? 1 : 0.84);
 const SPOT_Y = 250;
 
 type Props = {
@@ -41,8 +44,9 @@ export function Scene({
       aria-label={`The scene: five ${pc.scene.spotNoun}s in a row`}
     >
       <Backdrop theme={theme} />
-      {[0, 1, 2, 3, 4].map((i) => {
-        const x = spotX(i);
+      {pc.suspects.map((_, i) => {
+        const n = pc.suspects.length;
+        const x = spotX(i, n);
         const who = placed?.[i] ? byId.get(placed[i]!) : undefined;
         const crime = i === pc.crimeSpot;
         return (
@@ -65,13 +69,17 @@ export function Scene({
             }
           >
             <rect
-              x={x - 88}
+              x={x - (n === 5 ? 88 : 78)}
               y={70}
-              width={176}
+              width={n === 5 ? 176 : 156}
               height={330}
               fill="transparent"
             />
-            <SpotShape theme={theme} x={x} y={SPOT_Y} />
+            <g
+              transform={`translate(${x} ${SPOT_Y}) scale(${spotScale(n)}) translate(${-x} ${-SPOT_Y})`}
+            >
+              <SpotShape theme={theme} x={x} y={SPOT_Y} />
+            </g>
             {crime && (
               <g className={solved ? '' : 'al-crime'}>
                 <circle

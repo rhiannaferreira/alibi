@@ -1,5 +1,5 @@
 import {
-  REGIONS,
+  regionSpots,
   SPOT_COUNT,
   type Clue,
   type Suspect,
@@ -52,7 +52,12 @@ export function allSeatings(n = SPOT_COUNT): number[][] {
   return out;
 }
 
-const SEATINGS = allSeatings();
+const SEATINGS = new Map<number, number[][]>();
+const seatingsFor = (n: number): number[][] => {
+  let s = SEATINGS.get(n);
+  if (!s) SEATINGS.set(n, (s = allSeatings(n)));
+  return s;
+};
 
 /** Index of the suspect in `crimeSpot` for this seating. */
 export const thiefOf = (ctx: SolveContext, pos: Seating): number =>
@@ -85,7 +90,9 @@ export function holds(ctx: SolveContext, pos: Seating, clue: Clue): boolean {
       return (spotOf(ctx, pos, clue.who) === clue.spot) !== clue.not;
     case 'region':
       return (
-        REGIONS[clue.region].includes(spotOf(ctx, pos, clue.who)) !== clue.not
+        regionSpots(clue.region, pos.length).includes(
+          spotOf(ctx, pos, clue.who)
+        ) !== clue.not
       );
     case 'nextTo':
       return (
@@ -104,7 +111,7 @@ export function holds(ctx: SolveContext, pos: Seating, clue: Clue): boolean {
         clue.gap + 1
       );
     case 'group': {
-      const region = REGIONS[clue.region];
+      const region = regionSpots(clue.region, pos.length);
       const spots = ctx.suspects
         .map((s, i) => (hasTrait(s, clue.trait) ? pos[i]! : -1))
         .filter((p) => p >= 0);
@@ -123,6 +130,19 @@ export function holds(ctx: SolveContext, pos: Seating, clue: Clue): boolean {
       const t = thiefOf(ctx, pos);
       return hasTrait(ctx.suspects[t]!, clue.trait);
     }
+    case 'between': {
+      const p = spotOf(ctx, pos, clue.who);
+      const a = spotOf(ctx, pos, clue.a);
+      const b = spotOf(ctx, pos, clue.b);
+      return p > Math.min(a, b) && p < Math.max(a, b);
+    }
+    case 'countLeft': {
+      const of = spotOf(ctx, pos, clue.of);
+      const n = ctx.suspects.filter(
+        (s, i) => hasTrait(s, clue.trait) && pos[i]! < of
+      ).length;
+      return n === clue.count;
+    }
   }
 }
 
@@ -134,7 +154,9 @@ export interface SolveResult {
 }
 
 export function solve(ctx: SolveContext, clues: readonly Clue[]): SolveResult {
-  const seatings = SEATINGS.filter((p) => clues.every((c) => holds(ctx, p, c)));
+  const seatings = seatingsFor(ctx.suspects.length).filter((p) =>
+    clues.every((c) => holds(ctx, p, c))
+  );
   const thieves = [...new Set(seatings.map((p) => thiefOf(ctx, p)))].sort();
   return { seatings, thieves };
 }

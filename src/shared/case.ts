@@ -51,13 +51,24 @@ export type Who =
   | { kind: 'thief' };
 
 export type Region = 'end' | 'middle' | 'inner' | 'left2' | 'right2';
-export const REGIONS: Record<Region, readonly number[]> = {
-  end: [0, 4],
-  middle: [2],
-  inner: [1, 2, 3],
-  left2: [0, 1],
-  right2: [3, 4],
-};
+/** Spots in a region for a row of n spots. */
+export function regionSpots(r: Region, n: number): number[] {
+  switch (r) {
+    case 'end':
+      return [0, n - 1];
+    case 'middle':
+      return n % 2 ? [(n - 1) / 2] : [];
+    case 'inner':
+      return Array.from({ length: n - 2 }, (_, i) => i + 1);
+    case 'left2':
+      return [0, 1];
+    case 'right2':
+      return [n - 2, n - 1];
+  }
+}
+
+export type Mode = 'easy' | 'hard';
+export const MODES: readonly Mode[] = ['easy', 'hard'];
 
 export type Clue =
   | { type: 'at'; who: Who; spot: number; not: boolean }
@@ -71,7 +82,11 @@ export type Clue =
   | { type: 'group'; trait: Trait; region: Region; all: boolean }
   /** two people with `trait` sat next to each other (or never did). */
   | { type: 'pairNextTo'; trait: Trait; not: boolean }
-  | { type: 'thiefIs'; trait: Trait };
+  | { type: 'thiefIs'; trait: Trait }
+  /** `who` sat somewhere between a and b. */
+  | { type: 'between'; who: Who; a: Who; b: Who }
+  /** exactly `count` people with `trait` sat to the left of `of`. */
+  | { type: 'countLeft'; trait: Trait; of: Who; count: number };
 
 export interface Scene {
   theme: SceneTheme;
@@ -98,6 +113,7 @@ export type SceneTheme =
 export interface CaseFile {
   /** Stable id, never shown. */
   id: string;
+  mode: Mode;
   title: string;
   /** Two or three sentences setting the scene. */
   story: string;

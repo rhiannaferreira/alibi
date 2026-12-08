@@ -5,6 +5,7 @@ import type { CaseFile } from './case';
 export const CASES: readonly CaseFile[] = [
   {
     'id': 'premiere-statuette',
+    'mode': 'easy',
     'title': 'The Premiere Prize',
     'story':
       "At the premiere of a tiny indie film, the director's golden statuette sat on seat C while everyone watched the credits roll. When the lights came up, it was gone. Five guests had the five seats in Row F.",
@@ -169,6 +170,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'night-bus-ticket',
+    'mode': 'easy',
     'title': 'The Night Bus Jackpot',
     'story':
       'On the last bus home, a winning lottery ticket was tucked into the seat pocket of seat D on the back bench. By the final stop it had vanished. Five passengers had squeezed onto that back row.',
@@ -334,6 +336,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'beach-watch',
+    'mode': 'easy',
     'title': 'Low Tide, High Stakes',
     'story':
       "A gold watch was left on towel A while its owner went for a swim. Five sunbathers lay in a neat row of towels, and when the owner came back, the watch didn't.",
@@ -484,6 +487,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'wedding-rings',
+    'mode': 'easy',
     'title': 'Something Borrowed',
     'story':
       'At the reception, the wedding rings sat in a little box at place E of the head table during the first dance. When the song ended, the box was empty. Five guests had been seated at that end of the table.',
@@ -648,6 +652,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'gate-passport',
+    'mode': 'easy',
     'title': 'Final Boarding Call',
     'story':
       'At gate 23, a passport was left on seat B while its owner grabbed a coffee. Boarding was called, five travelers in that row stood up, and the passport was nowhere to be seen.',
@@ -805,6 +810,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'campfire-marshmallows',
+    'mode': 'easy',
     'title': "The S'mores Situation",
     'story':
       'The last bag of marshmallows was left on camp chair C around the fire. Somebody yelled "bear!" (it was a raccoon), everyone jumped up, and when they sat back down the bag was gone.',
@@ -972,6 +978,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'pool-trophy',
+    'mode': 'easy',
     'title': 'Belly Flop Bandit',
     'story':
       'The Belly Flop Champion trophy was sitting on lounger E by the pool. During the victory lap of the cannonball contest, it disappeared. Five swimmers had the five loungers in that row.',
@@ -1134,6 +1141,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'theater-chocolates',
+    'mode': 'easy',
     'title': 'The Matinee Munchies',
     'story':
       'A box of fancy chocolates sat on seat D during a sleepy Sunday matinee. Halfway through the second act, the box was gone and only an empty wrapper remained. Five moviegoers had that row to themselves.',
@@ -1309,6 +1317,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'bus-cake',
+    'mode': 'easy',
     'title': 'The Birthday Bus',
     'story':
       'A birthday cake in a white box was riding on seat A of the back row of the 42 bus. Somewhere between the library and the park, the box went missing. Five passengers shared the back row.',
@@ -1480,6 +1489,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'beach-map',
+    'mode': 'easy',
     'title': 'X Marks the Towel',
     'story':
       "A tourist's hand-drawn treasure map was weighed down with a shell on towel D. A gust of wind, a shriek, a splash, and the map was gone. Five beachgoers had the five towels in that row.",
@@ -1657,6 +1667,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'diner-tip-jar',
+    'mode': 'easy',
     'title': 'The Tip Jar Job',
     'story':
       'At the Starlight Diner, the tip jar sat on the counter in front of stool C. Somebody knocked over a milkshake, everyone grabbed napkins, and when the mess was cleaned up the jar was gone. Five regulars were on the five stools.',
@@ -1808,6 +1819,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'library-first-edition',
+    'mode': 'easy',
     'title': 'Overdue and Undercover',
     'story':
       'A rare first edition was left open on desk A of the quiet study row while the librarian answered the phone. When she came back, the book had been checked out by nobody. Five readers had the five desks.',
@@ -1969,6 +1981,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'subway-violin',
+    'mode': 'easy',
     'title': 'Off the Rails',
     'story':
       'A busker set her violin case on seat E of the subway car to count her coins. Three stops later the case was gone. Five riders had the five seats on that bench.',
@@ -2146,6 +2159,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'theater-tiara',
+    'mode': 'easy',
     'title': 'Opening Night Jitters',
     'story':
       "The lead actress's tiara was resting on seat B in the front row during the dress rehearsal. At intermission it had vanished. Five crew members were sitting in that row.",
@@ -2300,6 +2314,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'bus-trophy-fish',
+    'mode': 'easy',
     'title': 'Something Fishy',
     'story':
       "A fisherman's prize-winning trophy fish (stuffed, thankfully) was propped on seat C of the bus's back row. It did not make it to the last stop. Five passengers shared the back row.",
@@ -2473,6 +2488,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'beach-sandcastle-flag',
+    'mode': 'easy',
     'title': 'Castle Under Siege',
     'story':
       'The sandcastle contest winner left the golden shovel on towel B to grab an ice cream. When she returned, the shovel had been dug out of existence. Five beachgoers had the five towels.',
@@ -2632,6 +2648,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'wedding-cake-topper',
+    'mode': 'easy',
     'title': 'Topped Off',
     'story':
       'The custom cake topper (two tiny ducks in a tux and a veil) sat at place C of the head table before the cake came out. When the cake arrived, the ducks did not. Five guests sat at that end of the table.',
@@ -2802,6 +2819,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'gate-snow-globe',
+    'mode': 'easy',
     'title': 'Layover Larceny',
     'story':
       'A souvenir snow globe sat on seat D at gate 9 during a three-hour delay. Boarding was called, and the globe was gone. Five travelers had been sitting in that row.',
@@ -2958,6 +2976,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'campfire-guitar-pick',
+    'mode': 'easy',
     'title': 'Campfire Chorus',
     'story':
       "The camp counselor's lucky guitar pick was resting on camp chair A. After a very long sing-along, the pick was nowhere to be found and nobody would admit they hated the song. Five campers sat in the five chairs.",
@@ -3109,6 +3128,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'pool-goggles',
+    'mode': 'easy',
     'title': 'Deep End Disappearance',
     'story':
       "The swim coach's gold-plated stopwatch was left on lounger C during the relay race. When the race was over, so was the stopwatch's time at the pool. Five swimmers had the five loungers.",
@@ -3279,6 +3299,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'diner-recipe',
+    'mode': 'easy',
     'title': 'The Secret Sauce',
     'story':
       "The diner's famous secret sauce recipe, on a stained index card, was left on the counter at stool E. During the dinner rush it disappeared. Five customers were on the five stools.",
@@ -3429,6 +3450,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'library-bookmark',
+    'mode': 'easy',
     'title': 'Silence Is Golden',
     'story':
       "A golden bookmark, a gift from the library's founder, was tucked into a book on desk D. During a fire drill everyone filed out, and when they filed back in, the bookmark had filed off. Five readers had the five desks.",
@@ -3596,6 +3618,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'subway-pizza',
+    'mode': 'easy',
     'title': 'One Slice Short',
     'story':
       'A whole pizza box was riding on seat A of the late-night train, warm and unguarded. Two stops later, the box was gone and the car smelled suspiciously of pepperoni. Five riders had the five seats.',
@@ -3748,6 +3771,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'theater-script',
+    'mode': 'easy',
     'title': 'Plot Twist',
     'story':
       "The only copy of the playwright's new ending was left on seat E during a table read in the empty theater. When the read was over, the ending was missing. Five actors sat in that row.",
@@ -3920,6 +3944,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'bus-umbrella',
+    'mode': 'easy',
     'title': 'Rainy Day Robbery',
     'story':
       'A fancy umbrella with a duck-head handle leaned against seat B on the back row of the bus during a storm. When the rain stopped, so had the umbrella. Five passengers shared the back row.',
@@ -4076,6 +4101,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'beach-sunhat',
+    'mode': 'easy',
     'title': 'Hot Sand, Cold Case',
     'story':
       'A cooler full of popsicles sat on towel E on the hottest day of the year. By noon, the cooler was gone and a trail of melted drips led nowhere. Five sunbathers had the five towels.',
@@ -4238,6 +4264,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'wedding-guestbook',
+    'mode': 'easy',
     'title': 'Sign Here, Vanish There',
     'story':
       'The guestbook, full of sweet notes and one very rude drawing, sat at place A. After the bouquet toss, it was gone. Five guests had been sitting at that end of the table.',
@@ -4409,6 +4436,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'gate-duty-free',
+    'mode': 'easy',
     'title': 'Duty-Free Getaway',
     'story':
       'A bag of duty-free chocolate was left on seat C at gate 41 during a gate change. In the scramble, the chocolate made a getaway. Five travelers had been sitting in that row.',
@@ -4579,6 +4607,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'campfire-map',
+    'mode': 'easy',
     'title': 'Lost in the Woods',
     'story':
       'The only trail map was left on camp chair D while everyone went to look at the stars. When they came back, the map was gone and nobody knew the way home. Five hikers sat in the five chairs.',
@@ -4729,6 +4758,7 @@ export const CASES: readonly CaseFile[] = [
   },
   {
     'id': 'pool-flamingo',
+    'mode': 'easy',
     'title': 'The Flamingo Affair',
     'story':
       'The pool party’s giant inflatable flamingo was deflated and folded on lounger A for safekeeping. When the music stopped, the flamingo had flown. Five swimmers had the five loungers.',
@@ -4895,5 +4925,5806 @@ export const CASES: readonly CaseFile[] = [
     'seating': ['yuri', 'xyla', 'wolf', 'zuri', 'vala'],
     'explanation':
       'The clues only fit one seating, and it puts Yuri on lounger A, right where the inflatable flamingo was.',
+  },
+];
+
+export const HARD_CASES: readonly CaseFile[] = [
+  {
+    'id': 'premiere-statuette-hard',
+    'mode': 'hard',
+    'title': 'The Premiere Prize',
+    'story':
+      "At the premiere of a tiny indie film, the director's golden statuette sat on seat B while everyone watched the credits roll. When the lights came up, it was gone. Six guests had the six seats in Row F.",
+    'item': 'the golden statuette',
+    'itemEmoji': '🏆',
+    'scene': {
+      'theme': 'theater',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'ava',
+        'name': 'Ava',
+        'blurb': 'Film critic. Has opinions about the score.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#c0392b',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'bruno',
+        'name': 'Bruno',
+        'blurb': 'Ate all his popcorn during the trailers.',
+        'color': 'green',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#8a8a8a',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'cleo',
+        'name': 'Cleo',
+        'blurb': "The lead actor's cousin. Says so a lot.",
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#2b1d14',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'dev',
+        'name': 'Dev',
+        'blurb': 'Fell asleep twice. Claims he was "resting his eyes".',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#8a8a8a',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'esme',
+        'name': 'Esme',
+        'blurb': 'Wrote the film. Cried at her own jokes.',
+        'color': 'red',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'rocco',
+        'name': 'Rocco',
+        'blurb': 'Usher. Has seen everything twice.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#a0522d',
+        'hairStyle': 'short',
+      },
+    ],
+    'crimeSpot': 1,
+    'startClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'esme',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'ava',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'rocco',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'not': false,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'region': 'left2',
+        'all': false,
+      },
+      {
+        'type': 'region',
+        'who': {
+          'kind': 'suspect',
+          'id': 'dev',
+        },
+        'region': 'inner',
+        'not': true,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'rocco',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+        'gap': 1,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'ava',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'dev',
+        },
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'color',
+          'color': 'yellow',
+        },
+        'of': {
+          'kind': 'suspect',
+          'id': 'bruno',
+        },
+        'count': 0,
+      },
+    ],
+    'seating': ['dev', 'bruno', 'esme', 'rocco', 'ava', 'cleo'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Bruno in seat B, right where the golden statuette was.',
+  },
+  {
+    'id': 'night-bus-ticket-hard',
+    'mode': 'hard',
+    'title': 'The Night Bus Jackpot',
+    'story':
+      'On the last bus home, a winning lottery ticket was tucked into the seat pocket of seat C on the back bench. By the final stop it had vanished. Six passengers had squeezed onto that back row.',
+    'item': 'the winning lottery ticket',
+    'itemEmoji': '🎟️',
+    'scene': {
+      'theme': 'bus',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'felix',
+        'name': 'Felix',
+        'blurb': 'Night-shift baker. Smells like cinnamon.',
+        'color': 'red',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#1f1f2e',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'gia',
+        'name': 'Gia',
+        'blurb': 'Was on a very loud phone call.',
+        'color': 'green',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#6e4630',
+        'hair': '#a0522d',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'hugo',
+        'name': 'Hugo',
+        'blurb': 'Carrying a suspiciously large backpack.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#2b1d14',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'imani',
+        'name': 'Imani',
+        'blurb': 'Fell asleep on a stranger. Twice.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#9c6644',
+        'hair': '#5a3825',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'jonah',
+        'name': 'Jonah',
+        'blurb': "Missed his stop. Won't say why.",
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#1f1f2e',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'mabel',
+        'name': 'Mabel',
+        'blurb': 'Bus driver on her break. Knows every rider.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#d9a441',
+        'hairStyle': 'short',
+      },
+    ],
+    'crimeSpot': 2,
+    'startClues': [
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'scarf',
+        },
+        'region': 'left2',
+        'all': false,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'felix',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'glasses',
+          },
+        },
+        'direct': false,
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'color',
+          'color': 'purple',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'glasses',
+          },
+        },
+        'count': 1,
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'hugo',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'gap': 2,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'at',
+        'who': {
+          'kind': 'suspect',
+          'id': 'imani',
+        },
+        'spot': 3,
+        'not': false,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'felix',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'jonah',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'felix',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'mabel',
+        },
+      },
+    ],
+    'seating': ['jonah', 'felix', 'hugo', 'imani', 'mabel', 'gia'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Hugo in seat C, right where the winning lottery ticket was.',
+  },
+  {
+    'id': 'beach-watch-hard',
+    'mode': 'hard',
+    'title': 'Low Tide, High Stakes',
+    'story':
+      "A gold watch was left on towel D while its owner went for a swim. Six sunbathers lay in a neat row of towels, and when the owner came back, the watch didn't.",
+    'item': 'the gold watch',
+    'itemEmoji': '⌚',
+    'scene': {
+      'theme': 'beach',
+      'spotNoun': 'towel',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'on',
+    },
+    'suspects': [
+      {
+        'id': 'kai',
+        'name': 'Kai',
+        'blurb': 'Building a sandcastle with an actual moat.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#5a3825',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'lena',
+        'name': 'Lena',
+        'blurb': 'Reading the same page for an hour.',
+        'color': 'red',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#5a3825',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'milo',
+        'name': 'Milo',
+        'blurb': 'Sunburnt in the shape of a book.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#9c6644',
+        'hair': '#a0522d',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'nadia',
+        'name': 'Nadia',
+        'blurb': 'Brought three coolers. Shared none.',
+        'color': 'blue',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#9c6644',
+        'hair': '#5a3825',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'omar',
+        'name': 'Omar',
+        'blurb': 'Insists the water is "not that cold".',
+        'color': 'green',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#2b1d14',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'teddy',
+        'name': 'Teddy',
+        'blurb': 'Lifeguard trainee. Very serious about it.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#2b1d14',
+        'hairStyle': 'short',
+      },
+    ],
+    'crimeSpot': 3,
+    'startClues': [
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'wears',
+          'item': 'hat',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'count': 0,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'milo',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'nadia',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'milo',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'gap': 1,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'without',
+          'item': 'glasses',
+        },
+        'region': 'inner',
+        'all': true,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'kai',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+      },
+      {
+        'type': 'region',
+        'who': {
+          'kind': 'suspect',
+          'id': 'lena',
+        },
+        'region': 'end',
+        'not': false,
+      },
+      {
+        'type': 'region',
+        'who': {
+          'kind': 'suspect',
+          'id': 'teddy',
+        },
+        'region': 'left2',
+        'not': false,
+      },
+    ],
+    'seating': ['lena', 'teddy', 'kai', 'milo', 'nadia', 'omar'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Milo on towel D, right where the gold watch was.',
+  },
+  {
+    'id': 'wedding-rings-hard',
+    'mode': 'hard',
+    'title': 'Something Borrowed',
+    'story':
+      'At the reception, the wedding rings sat in a little box at place C of the head table during the first dance. When the song ended, the box was empty. Six guests had been seated at that end of the table.',
+    'item': 'the wedding rings',
+    'itemEmoji': '💍',
+    'scene': {
+      'theme': 'wedding',
+      'spotNoun': 'place',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'at',
+    },
+    'suspects': [
+      {
+        'id': 'priya',
+        'name': 'Priya',
+        'blurb': 'Maid of honor. Wrote a 12-minute speech.',
+        'color': 'green',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#5a3825',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'quinn',
+        'name': 'Quinn',
+        'blurb': 'Best man. Lost the rings once already today.',
+        'color': 'red',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'rosa',
+        'name': 'Rosa',
+        'blurb': "The groom's aunt. Knows everyone's business.",
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#2b1d14',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'sami',
+        'name': 'Sami',
+        'blurb': 'Plus-one. Nobody knows whose.',
+        'color': 'green',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#9c6644',
+        'hair': '#1f1f2e',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'tess',
+        'name': 'Tess',
+        'blurb': 'The photographer. Saw everything, apparently.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#9c6644',
+        'hair': '#5a3825',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'lottie',
+        'name': 'Lottie',
+        'blurb': 'Wedding singer. Will not stop humming.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#2b1d14',
+        'hairStyle': 'curly',
+      },
+    ],
+    'crimeSpot': 2,
+    'startClues': [
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'region': 'right2',
+        'all': false,
+      },
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'sami',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'not': false,
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'without',
+          'item': 'scarf',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+        'count': 1,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'tess',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'direct': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'a': {
+          'kind': 'thief',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'hat',
+          },
+        },
+      },
+      {
+        'type': 'region',
+        'who': {
+          'kind': 'suspect',
+          'id': 'lottie',
+        },
+        'region': 'end',
+        'not': false,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'rosa',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+      },
+    ],
+    'seating': ['sami', 'tess', 'quinn', 'rosa', 'priya', 'lottie'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Quinn at place C, right where the wedding rings was.',
+  },
+  {
+    'id': 'gate-passport-hard',
+    'mode': 'hard',
+    'title': 'Final Boarding Call',
+    'story':
+      'At gate 23, a passport was left on seat E while its owner grabbed a coffee. Boarding was called, six travelers in that row stood up, and the passport was nowhere to be seen.',
+    'item': 'the passport',
+    'itemEmoji': '📘',
+    'scene': {
+      'theme': 'gate',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'uma',
+        'name': 'Uma',
+        'blurb': 'Has been in the airport for 19 hours.',
+        'color': 'green',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#1f1f2e',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'victor',
+        'name': 'Victor',
+        'blurb': 'Wearing a neck pillow like a scarf.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#2b1d14',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'wren',
+        'name': 'Wren',
+        'blurb': 'Speed-walked to the gate. Is still panting.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#d9a441',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'xavi',
+        'name': 'Xavi',
+        'blurb': 'Duty-free bag the size of a suitcase.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#a0522d',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'yara',
+        'name': 'Yara',
+        'blurb': 'Narrating her trip to her followers.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#d9a441',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'gideon',
+        'name': 'Gideon',
+        'blurb': 'Gate agent. Suspiciously calm.',
+        'color': 'red',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#d9a441',
+        'hairStyle': 'short',
+      },
+    ],
+    'crimeSpot': 4,
+    'startClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'uma',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'victor',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'glasses',
+          },
+        },
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'color',
+          'color': 'purple',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'count': 2,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'hat',
+        },
+        'region': 'left2',
+        'all': false,
+      },
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'xavi',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'not': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'region',
+        'who': {
+          'kind': 'suspect',
+          'id': 'wren',
+        },
+        'region': 'end',
+        'not': false,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'gideon',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'uma',
+        },
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'victor',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'yara',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'glasses',
+          },
+        },
+      },
+    ],
+    'seating': ['wren', 'yara', 'victor', 'uma', 'xavi', 'gideon'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Xavi in seat E, right where the passport was.',
+  },
+  {
+    'id': 'campfire-marshmallows-hard',
+    'mode': 'hard',
+    'title': "The S'mores Situation",
+    'story':
+      'The last bag of marshmallows was left on camp chair E around the fire. Somebody yelled "bear!" (it was a raccoon), everyone jumped up, and when they sat back down the bag was gone.',
+    'item': 'the last bag of marshmallows',
+    'itemEmoji': '🍡',
+    'scene': {
+      'theme': 'campfire',
+      'spotNoun': 'chair',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'zoe',
+        'name': 'Zoe',
+        'blurb': 'Brought a guitar. Knows one song.',
+        'color': 'red',
+        'hat': true,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#d9a441',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'arlo',
+        'name': 'Arlo',
+        'blurb': 'Swears he saw the bear first.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#8a8a8a',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'bea',
+        'name': 'Bea',
+        'blurb': 'Built the fire. Will tell you about it.',
+        'color': 'red',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#5a3825',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'cyrus',
+        'name': 'Cyrus',
+        'blurb': 'Forgot his tent. And his sleeping bag.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#a0522d',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'dina',
+        'name': 'Dina',
+        'blurb': 'Has eaten eleven s’mores tonight.',
+        'color': 'green',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'sunny',
+        'name': 'Sunny',
+        'blurb': 'Park ranger. Brought a whistle.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#a0522d',
+        'hairStyle': 'long',
+      },
+    ],
+    'crimeSpot': 4,
+    'startClues': [
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'wears',
+          'item': 'hat',
+        },
+        'of': {
+          'kind': 'suspect',
+          'id': 'zoe',
+        },
+        'count': 1,
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'b': {
+          'kind': 'thief',
+        },
+        'gap': 1,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'dina',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'bea',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'sunny',
+        },
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'color',
+          'color': 'red',
+        },
+        'region': 'right2',
+        'all': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'zoe',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'bea',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'arlo',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'bea',
+        },
+        'direct': true,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'sunny',
+        },
+        'direct': true,
+      },
+    ],
+    'seating': ['arlo', 'bea', 'cyrus', 'zoe', 'dina', 'sunny'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Dina in chair E, right where the last bag of marshmallows was.',
+  },
+  {
+    'id': 'pool-trophy-hard',
+    'mode': 'hard',
+    'title': 'Belly Flop Bandit',
+    'story':
+      'The Belly Flop Champion trophy was sitting on lounger B by the pool. During the victory lap of the cannonball contest, it disappeared. Six swimmers had the six loungers in that row.',
+    'item': 'the belly flop trophy',
+    'itemEmoji': '🏆',
+    'scene': {
+      'theme': 'pool',
+      'spotNoun': 'lounger',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'on',
+    },
+    'suspects': [
+      {
+        'id': 'eli',
+        'name': 'Eli',
+        'blurb': 'Last year’s belly flop champion.',
+        'color': 'green',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#5a3825',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'fern',
+        'name': 'Fern',
+        'blurb': 'Has not gotten her hair wet. Will not.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#2b1d14',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'gus',
+        'name': 'Gus',
+        'blurb': 'Inflatable flamingo enthusiast.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#5a3825',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'hana',
+        'name': 'Hana',
+        'blurb': 'Lifeguard on her day off. Still whistling.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#8a8a8a',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'ivo',
+        'name': 'Ivo',
+        'blurb': 'Did a cannonball. Got a 2 out of 10.',
+        'color': 'red',
+        'hat': true,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#5a3825',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'brock',
+        'name': 'Brock',
+        'blurb': 'Pool cleaner. Knows where everything ends up.',
+        'color': 'green',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#c0392b',
+        'hairStyle': 'bun',
+      },
+    ],
+    'crimeSpot': 1,
+    'startClues': [
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'hana',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'not': false,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'eli',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'fern',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'region': 'left2',
+        'all': false,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'eli',
+        },
+        'direct': true,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'region',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'scarf',
+          },
+        },
+        'region': 'end',
+        'not': false,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'hana',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'fern',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'fern',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+      },
+    ],
+    'seating': ['gus', 'eli', 'hana', 'ivo', 'fern', 'brock'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Eli on lounger B, right where the belly flop trophy was.',
+  },
+  {
+    'id': 'theater-chocolates-hard',
+    'mode': 'hard',
+    'title': 'The Matinee Munchies',
+    'story':
+      'A box of fancy chocolates sat on seat D during a sleepy Sunday matinee. Halfway through the second act, the box was gone and only an empty wrapper remained. Six moviegoers had that row to themselves.',
+    'item': 'the box of chocolates',
+    'itemEmoji': '🍫',
+    'scene': {
+      'theme': 'theater',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'jade',
+        'name': 'Jade',
+        'blurb': 'Shushes people. Professionally.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#8a8a8a',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'kofi',
+        'name': 'Kofi',
+        'blurb': 'Has seen this movie nine times.',
+        'color': 'yellow',
+        'hat': true,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#8a8a8a',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'luz',
+        'name': 'Luz',
+        'blurb': 'Brought her own pillow.',
+        'color': 'green',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#c0392b',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'moe',
+        'name': 'Moe',
+        'blurb': 'Rustles every wrapper he can find.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f1c7a8',
+        'hair': '#5a3825',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'nell',
+        'name': 'Nell',
+        'blurb': 'Here for the air conditioning.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#d9a441',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'pearl',
+        'name': 'Pearl',
+        'blurb': 'Projectionist. Watches from the booth.',
+        'color': 'red',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#a0522d',
+        'hairStyle': 'bun',
+      },
+    ],
+    'crimeSpot': 3,
+    'startClues': [
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'without',
+          'item': 'hat',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'count': 2,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'color',
+          'color': 'blue',
+        },
+        'region': 'left2',
+        'all': true,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'direct': false,
+      },
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'nell',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'not': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'thief',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'direct': true,
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'moe',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+        'gap': 1,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+      },
+    ],
+    'seating': ['jade', 'moe', 'kofi', 'luz', 'nell', 'pearl'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Luz in seat D, right where the box of chocolates was.',
+  },
+  {
+    'id': 'bus-cake-hard',
+    'mode': 'hard',
+    'title': 'The Birthday Bus',
+    'story':
+      'A birthday cake in a white box was riding on seat B of the back row of the 42 bus. Somewhere between the library and the park, the box went missing. Six passengers shared the back row.',
+    'item': 'the birthday cake',
+    'itemEmoji': '🎂',
+    'scene': {
+      'theme': 'bus',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'orla',
+        'name': 'Orla',
+        'blurb': 'Knitting a sweater for her cat.',
+        'color': 'red',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#c0392b',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'pax',
+        'name': 'Pax',
+        'blurb': 'Practicing his karaoke song under his breath.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#5a3825',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'rhea',
+        'name': 'Rhea',
+        'blurb': 'Late for a job interview. Again.',
+        'color': 'green',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#5a3825',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'silas',
+        'name': 'Silas',
+        'blurb': 'Holding a balloon. Unexplained.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#5a3825',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'tova',
+        'name': 'Tova',
+        'blurb': 'Has a map of every bus route memorized.',
+        'color': 'green',
+        'hat': true,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#1f1f2e',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'ozzie',
+        'name': 'Ozzie',
+        'blurb': 'Has a briefcase. Never opens it.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#8a8a8a',
+        'hairStyle': 'long',
+      },
+    ],
+    'crimeSpot': 1,
+    'startClues': [
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'region': 'end',
+        'all': false,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'pax',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'rhea',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'pax',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'tova',
+        },
+        'direct': false,
+      },
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'tova',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'ozzie',
+        },
+        'not': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'ozzie',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'tova',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'rhea',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+      },
+    ],
+    'seating': ['silas', 'rhea', 'pax', 'tova', 'ozzie', 'orla'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Rhea in seat B, right where the birthday cake was.',
+  },
+  {
+    'id': 'beach-map-hard',
+    'mode': 'hard',
+    'title': 'X Marks the Towel',
+    'story':
+      "A tourist's hand-drawn treasure map was weighed down with a shell on towel E. A gust of wind, a shriek, a splash, and the map was gone. Six beachgoers had the six towels in that row.",
+    'item': 'the treasure map',
+    'itemEmoji': '🗺️',
+    'scene': {
+      'theme': 'beach',
+      'spotNoun': 'towel',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'on',
+    },
+    'suspects': [
+      {
+        'id': 'ugo',
+        'name': 'Ugo',
+        'blurb': 'Metal detector. Found three bottle caps.',
+        'color': 'green',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#d9a441',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'vera',
+        'name': 'Vera',
+        'blurb': 'Buried her brother up to the neck.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#1f1f2e',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'wade',
+        'name': 'Wade',
+        'blurb': 'Has been "just dipping a toe" for an hour.',
+        'color': 'blue',
+        'hat': true,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#5a3825',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'xena',
+        'name': 'Xena',
+        'blurb': 'Running a lemonade stand without a permit.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#5a3825',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'yusuf',
+        'name': 'Yusuf',
+        'blurb': 'Asleep under a newspaper.',
+        'color': 'red',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#a0522d',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'wanda',
+        'name': 'Wanda',
+        'blurb': 'Selling hot dogs. Excellent memory for faces.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#5a3825',
+        'hairStyle': 'short',
+      },
+    ],
+    'crimeSpot': 4,
+    'startClues': [
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'xena',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'scarf',
+          },
+        },
+        'not': false,
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'vera',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'wade',
+        },
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'hat',
+        },
+        'region': 'right2',
+        'all': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'scarf',
+          },
+        },
+        'a': {
+          'kind': 'thief',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'scarf',
+          },
+        },
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'thief',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'vera',
+        },
+        'direct': false,
+      },
+    ],
+    'seating': ['wade', 'xena', 'wanda', 'ugo', 'yusuf', 'vera'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Yusuf on towel E, right where the treasure map was.',
+  },
+  {
+    'id': 'diner-tip-jar-hard',
+    'mode': 'hard',
+    'title': 'The Tip Jar Job',
+    'story':
+      'At the Starlight Diner, the tip jar sat on the counter in front of stool E. Somebody knocked over a milkshake, everyone grabbed napkins, and when the mess was cleaned up the jar was gone. Six regulars were on the six stools.',
+    'item': 'the tip jar',
+    'itemEmoji': '🫙',
+    'scene': {
+      'theme': 'diner',
+      'spotNoun': 'stool',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'on',
+    },
+    'suspects': [
+      {
+        'id': 'abe',
+        'name': 'Abe',
+        'blurb': 'Orders the same pie every night.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#d9a441',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'bree',
+        'name': 'Bree',
+        'blurb': 'Doing a crossword in pen. Showing off.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#c0392b',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'cal',
+        'name': 'Cal',
+        'blurb': 'Truck driver. Has been awake for 30 hours.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#8a8a8a',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'dora',
+        'name': 'Dora',
+        'blurb': 'Owns the diner across the street. Spying?',
+        'color': 'red',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#c0392b',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'ezra',
+        'name': 'Ezra',
+        'blurb': 'Asked for ketchup on his pancakes.',
+        'color': 'blue',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#e8b48f',
+        'hair': '#1f1f2e',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'basil',
+        'name': 'Basil',
+        'blurb': 'Short-order cook. Sees the whole counter.',
+        'color': 'green',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#a0522d',
+        'hairStyle': 'bun',
+      },
+    ],
+    'crimeSpot': 4,
+    'startClues': [
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'without',
+          'item': 'hat',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'count': 0,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'glasses',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'scarf',
+          },
+        },
+      },
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'abe',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+        'not': true,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'basil',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'ezra',
+        },
+        'direct': true,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'without',
+          'item': 'hat',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'count': 0,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'bree',
+        },
+        'a': {
+          'kind': 'thief',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'ezra',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'direct': false,
+      },
+    ],
+    'seating': ['basil', 'ezra', 'dora', 'bree', 'abe', 'cal'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Abe on stool E, right where the tip jar was.',
+  },
+  {
+    'id': 'library-first-edition-hard',
+    'mode': 'hard',
+    'title': 'Overdue and Undercover',
+    'story':
+      'A rare first edition was left open on desk B of the quiet study row while the librarian answered the phone. When she came back, the book had been checked out by nobody. Six readers had the six desks.',
+    'item': 'the first edition',
+    'itemEmoji': '📖',
+    'scene': {
+      'theme': 'library',
+      'spotNoun': 'desk',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'at',
+    },
+    'suspects': [
+      {
+        'id': 'flo',
+        'name': 'Flo',
+        'blurb': 'Highlighting every single line.',
+        'color': 'red',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#d9a441',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'gabe',
+        'name': 'Gabe',
+        'blurb': 'Asleep on a pile of law books.',
+        'color': 'green',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#1f1f2e',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'hattie',
+        'name': 'Hattie',
+        'blurb': 'Reading a cookbook. Hungry.',
+        'color': 'blue',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#a0522d',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'ike',
+        'name': 'Ike',
+        'blurb': 'Whispering at full volume.',
+        'color': 'green',
+        'hat': true,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#d9a441',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'jun',
+        'name': 'Jun',
+        'blurb': 'Building a fort out of encyclopedias.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'clara',
+        'name': 'Clara',
+        'blurb': 'Librarian. Hears every whisper.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#c0392b',
+        'hairStyle': 'curly',
+      },
+    ],
+    'crimeSpot': 1,
+    'startClues': [
+      {
+        'type': 'pairNextTo',
+        'trait': {
+          'kind': 'wears',
+          'item': 'hat',
+        },
+        'not': true,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'hattie',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'flo',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'clara',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'flo',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'hattie',
+        },
+        'direct': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'without',
+          'item': 'scarf',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'count': 2,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'gabe',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+      },
+      {
+        'type': 'region',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'region': 'left2',
+        'not': true,
+      },
+    ],
+    'seating': ['gabe', 'flo', 'hattie', 'jun', 'clara', 'ike'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Flo at desk B, right where the first edition was.',
+  },
+  {
+    'id': 'subway-violin-hard',
+    'mode': 'hard',
+    'title': 'Off the Rails',
+    'story':
+      'A busker set her violin case on seat D of the subway car to count her coins. Three stops later the case was gone. Six riders had the six seats on that bench.',
+    'item': 'the violin case',
+    'itemEmoji': '🎻',
+    'scene': {
+      'theme': 'subway',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'kit',
+        'name': 'Kit',
+        'blurb': 'Holding a houseplant like a baby.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'lars',
+        'name': 'Lars',
+        'blurb': 'Eating soup. On the subway.',
+        'color': 'blue',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#2b1d14',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'mina',
+        'name': 'Mina',
+        'blurb': 'Practicing a wedding speech out loud.',
+        'color': 'yellow',
+        'hat': true,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#1f1f2e',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'ned',
+        'name': 'Ned',
+        'blurb': 'Wearing sunglasses underground.',
+        'color': 'green',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#2b1d14',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'opal',
+        'name': 'Opal',
+        'blurb': 'Knitting at an alarming speed.',
+        'color': 'red',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#e8b48f',
+        'hair': '#2b1d14',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'jett',
+        'name': 'Jett',
+        'blurb': 'Street magician. Things just vanish around him.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#c0392b',
+        'hairStyle': 'short',
+      },
+    ],
+    'crimeSpot': 3,
+    'startClues': [
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'direct': false,
+      },
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'lars',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'jett',
+        },
+        'not': false,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'region': 'end',
+        'all': false,
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'count': 1,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'thief',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'mina',
+        },
+        'direct': true,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'scarf',
+        },
+        'region': 'left2',
+        'all': true,
+      },
+      {
+        'type': 'at',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'spot': 2,
+        'not': false,
+      },
+    ],
+    'seating': ['opal', 'ned', 'lars', 'jett', 'mina', 'kit'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Jett in seat D, right where the violin case was.',
+  },
+  {
+    'id': 'theater-tiara-hard',
+    'mode': 'hard',
+    'title': 'Opening Night Jitters',
+    'story':
+      "The lead actress's tiara was resting on seat B in the front row during the dress rehearsal. At intermission it had vanished. Six crew members were sitting in that row.",
+    'item': 'the tiara',
+    'itemEmoji': '👑',
+    'scene': {
+      'theme': 'theater',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'piper',
+        'name': 'Piper',
+        'blurb': 'Stage manager. Has 4 walkie-talkies.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#1f1f2e',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'reggie',
+        'name': 'Reggie',
+        'blurb': 'Lighting guy. Afraid of the dark.',
+        'color': 'yellow',
+        'hat': true,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'saoirse',
+        'name': 'Saoirse',
+        'blurb': 'The understudy. Very, very ready.',
+        'color': 'red',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#e8b48f',
+        'hair': '#a0522d',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'theo',
+        'name': 'Theo',
+        'blurb': 'Wrote the music. Hums it constantly.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#8a8a8a',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'uri',
+        'name': 'Uri',
+        'blurb': 'In charge of props. Lost a sword today.',
+        'color': 'green',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f1c7a8',
+        'hair': '#2b1d14',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'freya',
+        'name': 'Freya',
+        'blurb': 'Costume designer. Has many pockets.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#6e4630',
+        'hair': '#a0522d',
+        'hairStyle': 'curly',
+      },
+    ],
+    'crimeSpot': 1,
+    'startClues': [
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'piper',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'color',
+          'color': 'yellow',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'count': 1,
+      },
+      {
+        'type': 'region',
+        'who': {
+          'kind': 'suspect',
+          'id': 'freya',
+        },
+        'region': 'right2',
+        'not': true,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'without',
+          'item': 'scarf',
+        },
+        'region': 'inner',
+        'all': true,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'at',
+        'who': {
+          'kind': 'suspect',
+          'id': 'reggie',
+        },
+        'spot': 2,
+        'not': false,
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'reggie',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'saoirse',
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'theo',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'piper',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+    ],
+    'seating': ['freya', 'uri', 'reggie', 'theo', 'piper', 'saoirse'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Uri in seat B, right where the tiara was.',
+  },
+  {
+    'id': 'bus-trophy-fish-hard',
+    'mode': 'hard',
+    'title': 'Something Fishy',
+    'story':
+      "A fisherman's prize-winning trophy fish (stuffed, thankfully) was propped on seat E of the bus's back row. It did not make it to the last stop. Six passengers shared the back row.",
+    'item': 'the trophy fish',
+    'itemEmoji': '🐟',
+    'scene': {
+      'theme': 'bus',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'vince',
+        'name': 'Vince',
+        'blurb': 'Has opinions about every bus route.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#9c6644',
+        'hair': '#5a3825',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'willa',
+        'name': 'Willa',
+        'blurb': 'Carrying a cake for a party she wasn’t invited to.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#2b1d14',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'xander',
+        'name': 'Xander',
+        'blurb': 'Eating a tuna sandwich. Suspicious.',
+        'color': 'red',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#a0522d',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'yvette',
+        'name': 'Yvette',
+        'blurb': 'Wearing waders for no clear reason.',
+        'color': 'green',
+        'hat': true,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#c0392b',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'zed',
+        'name': 'Zed',
+        'blurb': 'Tried to pay with a coupon.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#c0392b',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'monty',
+        'name': 'Monty',
+        'blurb': 'Retired fisherman. Tells long stories.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#5a3825',
+        'hairStyle': 'bun',
+      },
+    ],
+    'crimeSpot': 4,
+    'startClues': [
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'of': {
+          'kind': 'suspect',
+          'id': 'yvette',
+        },
+        'count': 0,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'zed',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'vince',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'gap': 1,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'hat',
+        },
+        'region': 'left2',
+        'all': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'monty',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'vince',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+      {
+        'type': 'at',
+        'who': {
+          'kind': 'suspect',
+          'id': 'zed',
+        },
+        'spot': 0,
+        'not': false,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'vince',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'xander',
+        },
+        'direct': true,
+      },
+    ],
+    'seating': ['zed', 'vince', 'xander', 'monty', 'yvette', 'willa'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Yvette in seat E, right where the trophy fish was.',
+  },
+  {
+    'id': 'beach-sandcastle-flag-hard',
+    'mode': 'hard',
+    'title': 'Castle Under Siege',
+    'story':
+      'The sandcastle contest winner left the golden shovel on towel D to grab an ice cream. When she returned, the shovel had been dug out of existence. Six beachgoers had the six towels.',
+    'item': 'the golden shovel',
+    'itemEmoji': '🏖️',
+    'scene': {
+      'theme': 'beach',
+      'spotNoun': 'towel',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'on',
+    },
+    'suspects': [
+      {
+        'id': 'ada',
+        'name': 'Ada',
+        'blurb': 'Came second in the sandcastle contest.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#8a8a8a',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'boyd',
+        'name': 'Boyd',
+        'blurb': 'Has been reapplying sunscreen hourly.',
+        'color': 'red',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f1c7a8',
+        'hair': '#a0522d',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'coco',
+        'name': 'Coco',
+        'blurb': 'Collecting shells "for science".',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f1c7a8',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'duke',
+        'name': 'Duke',
+        'blurb': 'Brought a metal detector and a grudge.',
+        'color': 'yellow',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#c0392b',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'elsa',
+        'name': 'Elsa',
+        'blurb': 'Asleep. Or pretending.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#a0522d',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'ines',
+        'name': 'Ines',
+        'blurb': 'Lifeguard. Bored.',
+        'color': 'green',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#c0392b',
+        'hairStyle': 'curly',
+      },
+    ],
+    'crimeSpot': 3,
+    'startClues': [
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'wears',
+          'item': 'hat',
+        },
+        'of': {
+          'kind': 'suspect',
+          'id': 'ada',
+        },
+        'count': 1,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'ada',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'duke',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+      },
+      {
+        'type': 'pairNextTo',
+        'trait': {
+          'kind': 'wears',
+          'item': 'scarf',
+        },
+        'not': false,
+      },
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'duke',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+        'not': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'thief',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'duke',
+        },
+        'direct': false,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'boyd',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'coco',
+        },
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'ines',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'elsa',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+      },
+    ],
+    'seating': ['boyd', 'elsa', 'ines', 'ada', 'duke', 'coco'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Ada on towel D, right where the golden shovel was.',
+  },
+  {
+    'id': 'wedding-cake-topper-hard',
+    'mode': 'hard',
+    'title': 'Topped Off',
+    'story':
+      'The custom cake topper (two tiny ducks in a tux and a veil) sat at place E of the head table before the cake came out. When the cake arrived, the ducks did not. Six guests sat at that end of the table.',
+    'item': 'the duck cake topper',
+    'itemEmoji': '🦆',
+    'scene': {
+      'theme': 'wedding',
+      'spotNoun': 'place',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'at',
+    },
+    'suspects': [
+      {
+        'id': 'fay',
+        'name': 'Fay',
+        'blurb': "The bride's sister. Collects ducks.",
+        'color': 'green',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#c0392b',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'glen',
+        'name': 'Glen',
+        'blurb': 'DJ on his break. Requested his own songs.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#2b1d14',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'hope',
+        'name': 'Hope',
+        'blurb': 'Flower girl, age 34. Long story.',
+        'color': 'green',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#c0392b',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'ivan',
+        'name': 'Ivan',
+        'blurb': 'Caterer. Counting the forks.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#c0392b',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'jill',
+        'name': 'Jill',
+        'blurb': 'The ex. Invited "to be mature".',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#d9a441',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'barnaby',
+        'name': 'Barnaby',
+        'blurb': 'Ring bearer, age 41.',
+        'color': 'red',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#e8b48f',
+        'hair': '#d9a441',
+        'hairStyle': 'bun',
+      },
+    ],
+    'crimeSpot': 4,
+    'startClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'hope',
+        },
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'glasses',
+          },
+        },
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'thief',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'direct': false,
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'hope',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'hat',
+        },
+        'region': 'end',
+        'all': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'at',
+        'who': {
+          'kind': 'suspect',
+          'id': 'fay',
+        },
+        'spot': 2,
+        'not': false,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'hope',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+        'direct': true,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'jill',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+      },
+    ],
+    'seating': ['ivan', 'barnaby', 'fay', 'hope', 'glen', 'jill'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Glen at place E, right where the duck cake topper was.',
+  },
+  {
+    'id': 'gate-snow-globe-hard',
+    'mode': 'hard',
+    'title': 'Layover Larceny',
+    'story':
+      'A souvenir snow globe sat on seat D at gate 9 during a three-hour delay. Boarding was called, and the globe was gone. Six travelers had been sitting in that row.',
+    'item': 'the snow globe',
+    'itemEmoji': '🔮',
+    'scene': {
+      'theme': 'gate',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'kip',
+        'name': 'Kip',
+        'blurb': 'Collects snow globes. Owns 212.',
+        'color': 'blue',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#5a3825',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'lou',
+        'name': 'Lou',
+        'blurb': 'Doing yoga on the airport carpet.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#e8b48f',
+        'hair': '#1f1f2e',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'maya',
+        'name': 'Maya',
+        'blurb': 'Pilot, off duty, very tired.',
+        'color': 'green',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#5a3825',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'nico',
+        'name': 'Nico',
+        'blurb': 'Brought his own pillow and blanket.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#1f1f2e',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'ona',
+        'name': 'Ona',
+        'blurb': 'Has been on hold with the airline for an hour.',
+        'color': 'red',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#5a3825',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'kenji',
+        'name': 'Kenji',
+        'blurb': 'Plane spotter. Has binoculars.',
+        'color': 'red',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#1f1f2e',
+        'hairStyle': 'bald',
+      },
+    ],
+    'crimeSpot': 3,
+    'startClues': [
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'lou',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'ona',
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'kip',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'maya',
+        },
+        'direct': true,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+        'a': {
+          'kind': 'thief',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+      },
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'ona',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'kenji',
+        },
+        'not': true,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+      },
+      {
+        'type': 'region',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'region': 'left2',
+        'not': false,
+      },
+      {
+        'type': 'at',
+        'who': {
+          'kind': 'suspect',
+          'id': 'ona',
+        },
+        'spot': 5,
+        'not': false,
+      },
+    ],
+    'seating': ['kip', 'maya', 'lou', 'kenji', 'nico', 'ona'],
+    'explanation':
+      'The clues only fit one seating, and it puts Kenji in seat D, right where the snow globe was.',
+  },
+  {
+    'id': 'campfire-guitar-pick-hard',
+    'mode': 'hard',
+    'title': 'Campfire Chorus',
+    'story':
+      "The camp counselor's lucky guitar pick was resting on camp chair C. After a very long sing-along, the pick was nowhere to be found and nobody would admit they hated the song. Six campers sat in the six chairs.",
+    'item': 'the lucky guitar pick',
+    'itemEmoji': '🎸',
+    'scene': {
+      'theme': 'campfire',
+      'spotNoun': 'chair',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'pia',
+        'name': 'Pia',
+        'blurb': 'Wants to sing something else. Anything else.',
+        'color': 'green',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#e8b48f',
+        'hair': '#a0522d',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'quill',
+        'name': 'Quill',
+        'blurb': 'Telling a ghost story nobody asked for.',
+        'color': 'red',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#c0392b',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'ruby',
+        'name': 'Ruby',
+        'blurb': 'Roasting her 9th marshmallow.',
+        'color': 'yellow',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#c0392b',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'stu',
+        'name': 'Stu',
+        'blurb': 'Says he saw a UFO.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#e8b48f',
+        'hair': '#2b1d14',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'tamsin',
+        'name': 'Tamsin',
+        'blurb': 'Plays the kazoo. Badly.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#6e4630',
+        'hair': '#1f1f2e',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'matilda',
+        'name': 'Matilda',
+        'blurb': 'Scout leader. Counting heads.',
+        'color': 'blue',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#a0522d',
+        'hairStyle': 'curly',
+      },
+    ],
+    'crimeSpot': 2,
+    'startClues': [
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'region': 'inner',
+        'all': true,
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+        'direct': false,
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'without',
+          'item': 'scarf',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'count': 2,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'matilda',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'tamsin',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'at',
+        'who': {
+          'kind': 'suspect',
+          'id': 'stu',
+        },
+        'spot': 3,
+        'not': false,
+      },
+    ],
+    'seating': ['matilda', 'pia', 'ruby', 'stu', 'tamsin', 'quill'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Ruby in chair C, right where the lucky guitar pick was.',
+  },
+  {
+    'id': 'pool-goggles-hard',
+    'mode': 'hard',
+    'title': 'Deep End Disappearance',
+    'story':
+      "The swim coach's gold-plated stopwatch was left on lounger D during the relay race. When the race was over, so was the stopwatch's time at the pool. Six swimmers had the six loungers.",
+    'item': 'the gold stopwatch',
+    'itemEmoji': '⏱️',
+    'scene': {
+      'theme': 'pool',
+      'spotNoun': 'lounger',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'on',
+    },
+    'suspects': [
+      {
+        'id': 'ulla',
+        'name': 'Ulla',
+        'blurb': 'Lost the relay by a fingernail.',
+        'color': 'red',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#9c6644',
+        'hair': '#1f1f2e',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'vic',
+        'name': 'Vic',
+        'blurb': 'Has been floating on a pizza for hours.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#6e4630',
+        'hair': '#2b1d14',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'wynn',
+        'name': 'Wynn',
+        'blurb': 'Brought a book. Will not get it wet.',
+        'color': 'green',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#f1c7a8',
+        'hair': '#5a3825',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'xia',
+        'name': 'Xia',
+        'blurb': 'The relay anchor. Very competitive.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#1f1f2e',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'yogi',
+        'name': 'Yogi',
+        'blurb': 'Lifeguard. Supposedly on duty.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#1f1f2e',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'desmond',
+        'name': 'Desmond',
+        'blurb': 'Pool party DJ. Takes requests.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#8a8a8a',
+        'hairStyle': 'curly',
+      },
+    ],
+    'crimeSpot': 3,
+    'startClues': [
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'vic',
+        },
+        'direct': false,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'region': 'right2',
+        'all': false,
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'count': 0,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'desmond',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'xia',
+        },
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'b': {
+          'kind': 'thief',
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'ulla',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'yogi',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'vic',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'yogi',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'hat',
+          },
+        },
+      },
+    ],
+    'seating': ['wynn', 'desmond', 'vic', 'xia', 'ulla', 'yogi'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Xia on lounger D, right where the gold stopwatch was.',
+  },
+  {
+    'id': 'diner-recipe-hard',
+    'mode': 'hard',
+    'title': 'The Secret Sauce',
+    'story':
+      "The diner's famous secret sauce recipe, on a stained index card, was left on the counter at stool B. During the dinner rush it disappeared. Six customers were on the six stools.",
+    'item': 'the secret recipe card',
+    'itemEmoji': '📇',
+    'scene': {
+      'theme': 'diner',
+      'spotNoun': 'stool',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'on',
+    },
+    'suspects': [
+      {
+        'id': 'zara',
+        'name': 'Zara',
+        'blurb': 'Food blogger. Photographs every bite.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'alf',
+        'name': 'Alf',
+        'blurb': 'Retired chef. Critiques the fries.',
+        'color': 'yellow',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#d9a441',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'bix',
+        'name': 'Bix',
+        'blurb': 'Owns the burger place across town.',
+        'color': 'green',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#1f1f2e',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'cass',
+        'name': 'Cass',
+        'blurb': 'Just here for the free refills.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#2b1d14',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'drew',
+        'name': 'Drew',
+        'blurb': 'Asked what the sauce is. Four times.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#1f1f2e',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'flora',
+        'name': 'Flora',
+        'blurb': 'Waitress. Refills everyone, notices everything.',
+        'color': 'red',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#2b1d14',
+        'hairStyle': 'long',
+      },
+    ],
+    'crimeSpot': 1,
+    'startClues': [
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'drew',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'alf',
+        },
+        'direct': true,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'drew',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'glasses',
+          },
+        },
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'zara',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'cass',
+        },
+        'gap': 1,
+      },
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'bix',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'scarf',
+          },
+        },
+        'not': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'drew',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'cass',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'bix',
+        },
+        'direct': false,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'zara',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'flora',
+        },
+        'direct': true,
+      },
+    ],
+    'seating': ['zara', 'flora', 'cass', 'bix', 'drew', 'alf'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Flora on stool B, right where the secret recipe card was.',
+  },
+  {
+    'id': 'library-bookmark-hard',
+    'mode': 'hard',
+    'title': 'Silence Is Golden',
+    'story':
+      "A golden bookmark, a gift from the library's founder, was tucked into a book on desk E. During a fire drill everyone filed out, and when they filed back in, the bookmark had filed off. Six readers had the six desks.",
+    'item': 'the golden bookmark',
+    'itemEmoji': '🔖',
+    'scene': {
+      'theme': 'library',
+      'spotNoun': 'desk',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'at',
+    },
+    'suspects': [
+      {
+        'id': 'eve',
+        'name': 'Eve',
+        'blurb': 'Returns books 3 weeks late, always.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#8a8a8a',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'finn',
+        'name': 'Finn',
+        'blurb': 'Writing a novel. About a library.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#1f1f2e',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'gwen',
+        'name': 'Gwen',
+        'blurb': 'Shushed the fire alarm.',
+        'color': 'green',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f1c7a8',
+        'hair': '#2b1d14',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'hal',
+        'name': 'Hal',
+        'blurb': 'Studying for his 11th driving test.',
+        'color': 'red',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#8a8a8a',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'iris',
+        'name': 'Iris',
+        'blurb': 'Reading upside down. On purpose?',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'archie',
+        'name': 'Archie',
+        'blurb': 'Night janitor. Has keys to everything.',
+        'color': 'blue',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#c0392b',
+        'hairStyle': 'long',
+      },
+    ],
+    'crimeSpot': 4,
+    'startClues': [
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'direct': true,
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'color',
+          'color': 'yellow',
+        },
+        'of': {
+          'kind': 'suspect',
+          'id': 'gwen',
+        },
+        'count': 2,
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'hal',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'iris',
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'archie',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'eve',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'glasses',
+          },
+        },
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'finn',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+        'direct': true,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'archie',
+        },
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'glasses',
+          },
+        },
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'gwen',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'glasses',
+          },
+        },
+      },
+    ],
+    'seating': ['eve', 'hal', 'archie', 'finn', 'iris', 'gwen'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Iris at desk E, right where the golden bookmark was.',
+  },
+  {
+    'id': 'subway-pizza-hard',
+    'mode': 'hard',
+    'title': 'One Slice Short',
+    'story':
+      'A whole pizza box was riding on seat E of the late-night train, warm and unguarded. Two stops later, the box was gone and the car smelled suspiciously of pepperoni. Six riders had the six seats.',
+    'item': 'the pizza',
+    'itemEmoji': '🍕',
+    'scene': {
+      'theme': 'subway',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'jax',
+        'name': 'Jax',
+        'blurb': 'Has crumbs on his jacket. Says they’re old.',
+        'color': 'green',
+        'hat': true,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#2b1d14',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'kira',
+        'name': 'Kira',
+        'blurb': 'Vegan. Very loudly vegan.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#5a3825',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'leo',
+        'name': 'Leo',
+        'blurb': 'Delivery driver on his way home.',
+        'color': 'blue',
+        'hat': true,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#a0522d',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'moxie',
+        'name': 'Moxie',
+        'blurb': 'Hasn’t eaten since breakfast.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#8a8a8a',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'noor',
+        'name': 'Noor',
+        'blurb': 'Reading a book about pizza.',
+        'color': 'red',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#d9a441',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'selma',
+        'name': 'Selma',
+        'blurb': 'Conductor. Punches every ticket.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#1f1f2e',
+        'hairStyle': 'curly',
+      },
+    ],
+    'crimeSpot': 4,
+    'startClues': [
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'jax',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'leo',
+        },
+        'direct': true,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'noor',
+        },
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'wears',
+          'item': 'hat',
+        },
+        'of': {
+          'kind': 'suspect',
+          'id': 'moxie',
+        },
+        'count': 0,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'color',
+          'color': 'blue',
+        },
+        'region': 'left2',
+        'all': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'at',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'spot': 0,
+        'not': false,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'leo',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'noor',
+        },
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'selma',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+        'gap': 2,
+      },
+    ],
+    'seating': ['kira', 'selma', 'moxie', 'noor', 'jax', 'leo'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Jax in seat E, right where the pizza was.',
+  },
+  {
+    'id': 'theater-script-hard',
+    'mode': 'hard',
+    'title': 'Plot Twist',
+    'story':
+      "The only copy of the playwright's new ending was left on seat D during a table read in the empty theater. When the read was over, the ending was missing. Six actors sat in that row.",
+    'item': 'the new ending',
+    'itemEmoji': '📜',
+    'scene': {
+      'theme': 'theater',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'otto',
+        'name': 'Otto',
+        'blurb': 'Hates the new ending. Says so.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#2b1d14',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'pru',
+        'name': 'Pru',
+        'blurb': 'Only has one line. Makes it count.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#d9a441',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'rafe',
+        'name': 'Rafe',
+        'blurb': 'Method actor. Currently a tree.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#e8b48f',
+        'hair': '#2b1d14',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'sky',
+        'name': 'Sky',
+        'blurb': 'Already memorized everyone’s lines.',
+        'color': 'green',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#a0522d',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'tobi',
+        'name': 'Tobi',
+        'blurb': 'Wants a bigger part. Any part.',
+        'color': 'red',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#5a3825',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'vito',
+        'name': 'Vito',
+        'blurb': 'Prop master. Missing a fake mustache.',
+        'color': 'red',
+        'hat': true,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#2b1d14',
+        'hairStyle': 'curly',
+      },
+    ],
+    'crimeSpot': 3,
+    'startClues': [
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'pru',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'vito',
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'color',
+          'color': 'red',
+        },
+        'region': 'left2',
+        'all': false,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'a': {
+          'kind': 'thief',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'of': {
+          'kind': 'suspect',
+          'id': 'sky',
+        },
+        'count': 2,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'otto',
+        },
+        'a': {
+          'kind': 'thief',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+      },
+      {
+        'type': 'region',
+        'who': {
+          'kind': 'suspect',
+          'id': 'sky',
+        },
+        'region': 'right2',
+        'not': false,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'pru',
+        },
+        'direct': true,
+      },
+    ],
+    'seating': ['rafe', 'otto', 'vito', 'tobi', 'sky', 'pru'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Tobi in seat D, right where the new ending was.',
+  },
+  {
+    'id': 'bus-umbrella-hard',
+    'mode': 'hard',
+    'title': 'Rainy Day Robbery',
+    'story':
+      'A fancy umbrella with a duck-head handle leaned against seat B on the back row of the bus during a storm. When the rain stopped, so had the umbrella. Six passengers shared the back row.',
+    'item': 'the duck umbrella',
+    'itemEmoji': '☂️',
+    'scene': {
+      'theme': 'bus',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'una',
+        'name': 'Una',
+        'blurb': 'Soaked to the bone. No umbrella.',
+        'color': 'yellow',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#5a3825',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'vaughn',
+        'name': 'Vaughn',
+        'blurb': 'Carries two umbrellas at all times.',
+        'color': 'red',
+        'hat': true,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#9c6644',
+        'hair': '#d9a441',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'wim',
+        'name': 'Wim',
+        'blurb': 'Feeds ducks every Sunday.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#1f1f2e',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'xiomara',
+        'name': 'Xiomara',
+        'blurb': 'Weather forecaster. Got it wrong today.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#9c6644',
+        'hair': '#a0522d',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'yael',
+        'name': 'Yael',
+        'blurb': 'Selling raincoats out of a backpack.',
+        'color': 'green',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#a0522d',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'juno',
+        'name': 'Juno',
+        'blurb': 'Has a dog in her backpack.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#1f1f2e',
+        'hairStyle': 'bald',
+      },
+    ],
+    'crimeSpot': 1,
+    'startClues': [
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'wim',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'xiomara',
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'color',
+          'color': 'yellow',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'count': 0,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'juno',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'yael',
+        },
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'scarf',
+        },
+        'region': 'end',
+        'all': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'una',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'vaughn',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+      {
+        'type': 'at',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'purple',
+          },
+        },
+        'spot': 4,
+        'not': false,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'vaughn',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'yael',
+        },
+      },
+    ],
+    'seating': ['yael', 'xiomara', 'una', 'vaughn', 'wim', 'juno'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Xiomara in seat B, right where the duck umbrella was.',
+  },
+  {
+    'id': 'beach-sunhat-hard',
+    'mode': 'hard',
+    'title': 'Hot Sand, Cold Case',
+    'story':
+      'A cooler full of popsicles sat on towel B on the hottest day of the year. By noon, the cooler was gone and a trail of melted drips led nowhere. Six sunbathers had the six towels.',
+    'item': 'the popsicle cooler',
+    'itemEmoji': '🧊',
+    'scene': {
+      'theme': 'beach',
+      'spotNoun': 'towel',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'on',
+    },
+    'suspects': [
+      {
+        'id': 'zane',
+        'name': 'Zane',
+        'blurb': 'Has a purple tongue. Coincidence?',
+        'color': 'red',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#8a8a8a',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'arden',
+        'name': 'Arden',
+        'blurb': 'Ice cream truck driver on vacation.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#8a8a8a',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'bella',
+        'name': 'Bella',
+        'blurb': 'Building a sand freezer. It doesn’t work.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#c0392b',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'cruz',
+        'name': 'Cruz',
+        'blurb': 'Brought nothing to drink. Thirsty.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#a0522d',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'dell',
+        'name': 'Dell',
+        'blurb': 'Reading a mystery novel. Ironic.',
+        'color': 'green',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#2b1d14',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'pip',
+        'name': 'Pip',
+        'blurb': 'Lost and found volunteer. Convenient.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#d9a441',
+        'hairStyle': 'bun',
+      },
+    ],
+    'crimeSpot': 1,
+    'startClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'pip',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'arden',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'dell',
+        },
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'arden',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'zane',
+        },
+        'direct': false,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'hat',
+        },
+        'region': 'end',
+        'all': false,
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'dell',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+        'gap': 2,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'at',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'spot': 4,
+        'not': false,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'cruz',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'pip',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'dell',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+    ],
+    'seating': ['bella', 'arden', 'pip', 'cruz', 'zane', 'dell'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Arden on towel B, right where the popsicle cooler was.',
+  },
+  {
+    'id': 'wedding-guestbook-hard',
+    'mode': 'hard',
+    'title': 'Sign Here, Vanish There',
+    'story':
+      'The guestbook, full of sweet notes and one very rude drawing, sat at place E. After the bouquet toss, it was gone. Six guests had been sitting at that end of the table.',
+    'item': 'the guestbook',
+    'itemEmoji': '📒',
+    'scene': {
+      'theme': 'wedding',
+      'spotNoun': 'place',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'at',
+    },
+    'suspects': [
+      {
+        'id': 'effie',
+        'name': 'Effie',
+        'blurb': 'Caught the bouquet. Did not want it.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#f6d3b3',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'gil',
+        'name': 'Gil',
+        'blurb': 'Drew the rude drawing. Allegedly.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#8a8a8a',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'hazel',
+        'name': 'Hazel',
+        'blurb': 'The wedding planner. Has a clipboard.',
+        'color': 'green',
+        'hat': false,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#f1c7a8',
+        'hair': '#5a3825',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'igor',
+        'name': 'Igor',
+        'blurb': 'Plus-one of a plus-one.',
+        'color': 'blue',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#5a3825',
+        'hairStyle': 'long',
+      },
+      {
+        'id': 'june',
+        'name': 'June',
+        'blurb': 'Cried through the whole ceremony.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#a0522d',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'rosalind',
+        'name': 'Rosalind',
+        'blurb': "The bride's grandmother. Sees all.",
+        'color': 'red',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bald',
+      },
+    ],
+    'crimeSpot': 4,
+    'startClues': [
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'gil',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+        'gap': 1,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'hat',
+          },
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'hazel',
+        },
+        'direct': false,
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'count': 0,
+      },
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'effie',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'igor',
+        },
+        'not': false,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'rosalind',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'rosalind',
+        },
+        'a': {
+          'kind': 'thief',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'wears',
+            'item': 'hat',
+          },
+        },
+      },
+      {
+        'type': 'region',
+        'who': {
+          'kind': 'suspect',
+          'id': 'effie',
+        },
+        'region': 'inner',
+        'not': true,
+      },
+    ],
+    'seating': ['effie', 'igor', 'rosalind', 'gil', 'june', 'hazel'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts June at place E, right where the guestbook was.',
+  },
+  {
+    'id': 'gate-duty-free-hard',
+    'mode': 'hard',
+    'title': 'Duty-Free Getaway',
+    'story':
+      'A bag of duty-free chocolate was left on seat D at gate 41 during a gate change. In the scramble, the chocolate made a getaway. Six travelers had been sitting in that row.',
+    'item': 'the duty-free chocolate',
+    'itemEmoji': '🍫',
+    'scene': {
+      'theme': 'gate',
+      'spotNoun': 'seat',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'kai',
+        'name': 'Kai',
+        'blurb': 'Flying home for the holidays. Again.',
+        'color': 'green',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#2b1d14',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'lia',
+        'name': 'Lia',
+        'blurb': 'Has a 14-hour layover and no plans.',
+        'color': 'blue',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#c98d63',
+        'hair': '#a0522d',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'marco',
+        'name': 'Marco',
+        'blurb': 'Flight attendant, off duty, still smiling.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#6e4630',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'nell',
+        'name': 'Nell',
+        'blurb': 'Running a marathon through the terminal.',
+        'color': 'red',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#e8b48f',
+        'hair': '#2b1d14',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'oz',
+        'name': 'Oz',
+        'blurb': 'Bought one of everything in duty-free.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#1f1f2e',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'thaddeus',
+        'name': 'Thaddeus',
+        'blurb': 'Pilot in a hurry. Or is he?',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#f1c7a8',
+        'hair': '#1f1f2e',
+        'hairStyle': 'bun',
+      },
+    ],
+    'crimeSpot': 3,
+    'startClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'oz',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'lia',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'wears',
+          'item': 'hat',
+        },
+        'of': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'count': 2,
+      },
+      {
+        'type': 'group',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'region': 'right2',
+        'all': false,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'thaddeus',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'kai',
+        },
+        'direct': true,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'kai',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'marco',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'marco',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+        'direct': true,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'nell',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'lia',
+        },
+        'direct': false,
+      },
+    ],
+    'seating': ['marco', 'thaddeus', 'kai', 'nell', 'oz', 'lia'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Nell in seat D, right where the duty-free chocolate was.',
+  },
+  {
+    'id': 'campfire-map-hard',
+    'mode': 'hard',
+    'title': 'Lost in the Woods',
+    'story':
+      'The only trail map was left on camp chair E while everyone went to look at the stars. When they came back, the map was gone and nobody knew the way home. Six hikers sat in the six chairs.',
+    'item': 'the trail map',
+    'itemEmoji': '🗺️',
+    'scene': {
+      'theme': 'campfire',
+      'spotNoun': 'chair',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'in',
+    },
+    'suspects': [
+      {
+        'id': 'paz',
+        'name': 'Paz',
+        'blurb': 'Insists she knows a shortcut.',
+        'color': 'red',
+        'hat': true,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#c0392b',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'rory',
+        'name': 'Rory',
+        'blurb': 'Brought a compass. It points south.',
+        'color': 'purple',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#9c6644',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'sid',
+        'name': 'Sid',
+        'blurb': 'Wants to stay out here forever.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#9c6644',
+        'hair': '#2b1d14',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'tia',
+        'name': 'Tia',
+        'blurb': 'Ate all the trail mix.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#8a8a8a',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'ulysses',
+        'name': 'Ulysses',
+        'blurb': 'Named after an explorer. Gets lost a lot.',
+        'color': 'green',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#2b1d14',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'lyra',
+        'name': 'Lyra',
+        'blurb': 'Stargazer. Was looking up the whole time.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#c0392b',
+        'hairStyle': 'bun',
+      },
+    ],
+    'crimeSpot': 4,
+    'startClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'ulysses',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'tia',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+      },
+      {
+        'type': 'pairNextTo',
+        'trait': {
+          'kind': 'wears',
+          'item': 'glasses',
+        },
+        'not': true,
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+        'gap': 2,
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'without',
+          'item': 'scarf',
+        },
+        'of': {
+          'kind': 'suspect',
+          'id': 'sid',
+        },
+        'count': 2,
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'rory',
+        },
+        'b': {
+          'kind': 'thief',
+        },
+        'gap': 1,
+      },
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'without',
+          'item': 'scarf',
+        },
+        'of': {
+          'kind': 'suspect',
+          'id': 'lyra',
+        },
+        'count': 1,
+      },
+      {
+        'type': 'nextTo',
+        'a': {
+          'kind': 'suspect',
+          'id': 'ulysses',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'yellow',
+          },
+        },
+        'not': false,
+      },
+    ],
+    'seating': ['paz', 'lyra', 'rory', 'sid', 'ulysses', 'tia'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Ulysses in chair E, right where the trail map was.',
+  },
+  {
+    'id': 'pool-flamingo-hard',
+    'mode': 'hard',
+    'title': 'The Flamingo Affair',
+    'story':
+      'The pool party’s giant inflatable flamingo was deflated and folded on lounger E for safekeeping. When the music stopped, the flamingo had flown. Six swimmers had the six loungers.',
+    'item': 'the inflatable flamingo',
+    'itemEmoji': '🦩',
+    'scene': {
+      'theme': 'pool',
+      'spotNoun': 'lounger',
+      'spotLabels': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'spotPrep': 'on',
+    },
+    'suspects': [
+      {
+        'id': 'vala',
+        'name': 'Vala',
+        'blurb': 'Brought an inflatable swan. Jealous?',
+        'color': 'red',
+        'hat': false,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#1f1f2e',
+        'hairStyle': 'bun',
+      },
+      {
+        'id': 'wolf',
+        'name': 'Wolf',
+        'blurb': 'Has a bike pump in his bag.',
+        'color': 'blue',
+        'hat': false,
+        'glasses': true,
+        'scarf': true,
+        'skin': '#f1c7a8',
+        'hair': '#5a3825',
+        'hairStyle': 'curly',
+      },
+      {
+        'id': 'xyla',
+        'name': 'Xyla',
+        'blurb': 'DJ. Played the same song 6 times.',
+        'color': 'purple',
+        'hat': true,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f1c7a8',
+        'hair': '#8a8a8a',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'yuri',
+        'name': 'Yuri',
+        'blurb': 'Afraid of birds, including fake ones.',
+        'color': 'yellow',
+        'hat': true,
+        'glasses': false,
+        'scarf': false,
+        'skin': '#e8b48f',
+        'hair': '#c0392b',
+        'hairStyle': 'short',
+      },
+      {
+        'id': 'zuri',
+        'name': 'Zuri',
+        'blurb': 'Throwing the party. Very stressed.',
+        'color': 'yellow',
+        'hat': false,
+        'glasses': false,
+        'scarf': true,
+        'skin': '#f6d3b3',
+        'hair': '#2b1d14',
+        'hairStyle': 'bald',
+      },
+      {
+        'id': 'cosmo',
+        'name': 'Cosmo',
+        'blurb': 'Pool inflatable salesman.',
+        'color': 'green',
+        'hat': true,
+        'glasses': true,
+        'scarf': false,
+        'skin': '#c98d63',
+        'hair': '#8a8a8a',
+        'hairStyle': 'long',
+      },
+    ],
+    'crimeSpot': 4,
+    'startClues': [
+      {
+        'type': 'countLeft',
+        'trait': {
+          'kind': 'wears',
+          'item': 'scarf',
+        },
+        'of': {
+          'kind': 'suspect',
+          'id': 'yuri',
+        },
+        'count': 1,
+      },
+      {
+        'type': 'leftOf',
+        'a': {
+          'kind': 'suspect',
+          'id': 'wolf',
+        },
+        'b': {
+          'kind': 'suspect',
+          'id': 'yuri',
+        },
+        'direct': false,
+      },
+      {
+        'type': 'pairNextTo',
+        'trait': {
+          'kind': 'without',
+          'item': 'hat',
+        },
+        'not': true,
+      },
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'suspect',
+          'id': 'yuri',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'cosmo',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'red',
+          },
+        },
+      },
+    ],
+    'extraClues': [
+      {
+        'type': 'between',
+        'who': {
+          'kind': 'thief',
+        },
+        'a': {
+          'kind': 'suspect',
+          'id': 'vala',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'green',
+          },
+        },
+      },
+      {
+        'type': 'region',
+        'who': {
+          'kind': 'suspect',
+          'id': 'wolf',
+        },
+        'region': 'inner',
+        'not': true,
+      },
+      {
+        'type': 'gap',
+        'a': {
+          'kind': 'suspect',
+          'id': 'yuri',
+        },
+        'b': {
+          'kind': 'unique',
+          'trait': {
+            'kind': 'color',
+            'color': 'blue',
+          },
+        },
+        'gap': 1,
+      },
+    ],
+    'seating': ['wolf', 'cosmo', 'yuri', 'zuri', 'xyla', 'vala'],
+    'explanation':
+      'The clues leave a little wiggle room in the seating, but every arrangement that fits them puts Xyla on lounger E, right where the inflatable flamingo was.',
   },
 ];

@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react';
 import type { PlayerState, TodayResponse } from '../shared/api';
+import type { Mode } from '../shared/case';
 import {
   formatSeconds,
   HINT_COST,
@@ -38,7 +39,21 @@ const DevPanel =
 
 type Toast = { text: string; tone: 'good' | 'bad' | 'plain' } | null;
 
+const initialMode = (): Mode => {
+  const q = new URLSearchParams(window.location.search).get('mode');
+  if (q === 'easy' || q === 'hard') return q;
+  try {
+    const m = localStorage.getItem('alibi:mode');
+    if (m === 'easy' || m === 'hard') return m;
+  } catch {
+    // ignore
+  }
+  return 'easy';
+};
+
 export function App() {
+  const [mode, setModeState] = useState<Mode>(initialMode);
+  const [revealing, setRevealing] = useState(false);
   const [data, setData] = useState<TodayResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<Toast>(null);
@@ -60,7 +75,7 @@ export function App() {
   );
 
   const load = useCallback(() => {
-    api.today().then(
+    api.today(mode).then(
       (d) => {
         setData(d);
         if (d.state.status !== 'new') return;
@@ -77,7 +92,17 @@ export function App() {
           e instanceof ApiError ? e.message : 'Could not open the case file.'
         )
     );
-  }, []);
+  }, [mode]);
+  const switchMode = (m: Mode) => {
+    try {
+      localStorage.setItem('alibi:mode', m);
+    } catch {
+      // ignore
+    }
+    setData(null);
+    setModeState(m);
+    window.scrollTo({ top: 0 });
+  };
   useEffect(load, [load]);
 
   if (error)
@@ -117,11 +142,24 @@ export function App() {
         </div>
       )}
       {status === 'new' ? (
-        <Intro data={data} onStart={(s) => setState(s)} say={say} />
+        <Intro
+          data={data}
+          onStart={(s) => setState(s)}
+          say={say}
+          onMode={switchMode}
+        />
       ) : status === 'playing' ? (
-        <Play data={data} setState={setState} say={say} />
+        <Play
+          data={data}
+          setState={setState}
+          say={say}
+          onClosed={() => setRevealing(true)}
+        />
       ) : (
-        <Results data={data} say={say} />
+        <Results data={data} say={say} onMode={switchMode} />
+      )}
+      {revealing && status !== 'playing' && (
+        <Reveal data={data} onDone={() => setRevealing(false)} />
       )}
       {help && <Help onClose={() => setHelp(false)} />}
       {USE_MOCKS && DevPanel && (
@@ -144,16 +182,18 @@ function Intro({
   data,
   onStart,
   say,
+  onMode,
 }: {
   data: TodayResponse;
   onStart: (s: PlayerState) => void;
   say: (t: string, tone?: 'good' | 'bad') => void;
+  onMode: (m: Mode) => void;
 }) {
   const pc = data.case;
   const [busy, setBusy] = useState(false);
   const begin = () => {
     setBusy(true);
-    api.start(pc.date).then(
+    api.start(pc.date, pc.mode).then(
       (r) => onStart(r.state),
       (e: unknown) => {
         setBusy(false);
@@ -165,16 +205,19 @@ function Intro({
     <main className="al-app">
       <header className="al-top">
         <span className="al-top__left">
-          <Logo sub={`Case #${pc.number}`} />
+          <Logo
+            sub={`Case #${pc.number}${pc.mode === 'hard' ? ' · Hard' : ''}`}
+          />
           <HelpButton />
         </span>
         {data.stats && data.stats.streak > 0 && (
           <span className="al-pill">🔥 {data.stats.streak}-day streak</span>
         )}
       </header>
+      <ModeTabs data={data} onMode={onMode} />
       <section
-        className="al-folder"
-        data-tab={`Case #${pc.number} · ${fmtDate(pc.date)}`}
+        className={`al-folder${pc.mode === 'hard' ? ' al-folder--hard' : ''}`}
+        data-tab={`Case #${pc.number} · ${fmtDate(pc.date)}${pc.mode === 'hard' ? ' · HARD' : ''}`}
       >
         <h1>{pc.title}</h1>
         <p className="al-story">{pc.story}</p>
@@ -288,10 +331,12 @@ function Play({
   data,
   setState,
   say,
+  onClosed,
 }: {
   data: TodayResponse;
   setState: (s: PlayerState, extra?: Partial<TodayResponse>) => void;
   say: (t: string, tone?: 'good' | 'bad' | 'plain') => void;
+  onClosed: () => void;
 }) {
   const pc = data.case;
   const st = data.state;
@@ -315,7 +360,7 @@ function Play({
 
   const hint = () => {
     setBusy(true);
-    api.hint(pc.date).then(
+    api.hint(pc.date, pc.mode).then(
       (r) => {
         setBusy(false);
         setState(r.state);
@@ -331,15 +376,11 @@ function Play({
 
   const accuse = (id: string) => {
     setBusy(true);
-    api.accuse(pc.date, id).then(
+    api.accuse(pc.date, pc.mode, id).then(
       (r) => {
         setBusy(false);
         const name = pc.suspects.find((s) => s.id === id)?.name ?? 'They';
-        if (r.correct) {
-          say(`Got 'em! ${name} did it.`, 'good');
-        } else if (r.state.status === 'failed') {
-          say(`${name} has an alibi. The trail's gone cold…`, 'bad');
-        } else {
+        if (r.state.status === 'playing') {
           say(`${name} has an alibi! −${WRONG_COST} points`, 'bad');
           setShake(true);
           window.setTimeout(() => setShake(false), 500);
@@ -351,7 +392,10 @@ function Play({
           summary: r.summary,
           ...(r.stats ? { stats: r.stats } : {}),
         });
-        if (r.state.status !== 'playing') window.scrollTo({ top: 0 });
+        if (r.state.status !== 'playing') {
+          window.scrollTo({ top: 0 });
+          onClosed();
+        }
       },
       (e: unknown) => {
         setBusy(false);
@@ -387,7 +431,9 @@ function Play({
     <main className="al-app">
       <header className="al-top">
         <span className="al-top__left">
-          <Logo sub={`Case #${pc.number}`} />
+          <Logo
+            sub={`Case #${pc.number}${pc.mode === 'hard' ? ' · Hard' : ''}`}
+          />
           <HelpButton />
         </span>
         <div className="al-pills">
@@ -450,7 +496,9 @@ function Play({
           <h2>Suspects</h2>
           <span>Tap one to inspect</span>
         </div>
-        <div className={`al-suspects${shake ? ' al-shake' : ''}`}>
+        <div
+          className={`al-suspects${pc.suspects.length > 5 ? ' al-suspects--6' : ''}${shake ? ' al-shake' : ''}`}
+        >
           {pc.suspects.map((s) => (
             <SuspectCard
               key={s.id}
@@ -628,10 +676,15 @@ function Play({
 function Results({
   data,
   say,
+  onMode,
 }: {
   data: TodayResponse;
   say: (t: string, tone?: 'good' | 'bad' | 'plain') => void;
+  onMode: (m: Mode) => void;
 }) {
+  const other: Mode = data.case.mode === 'hard' ? 'easy' : 'hard';
+  const otherOpen =
+    data.modes[other] === 'new' || data.modes[other] === 'playing';
   const pc = data.case;
   const st = data.state;
   const rv = data.reveal;
@@ -645,11 +698,11 @@ function Results({
 
   const comment = () => {
     setSharing(true);
-    api.share(pc.date).then(
+    api.share(pc.date, pc.mode).then(
       () => {
         setSharing(false);
         setShared(true);
-        say('Posted to the comments. No spoilers!', 'good');
+        say("Posted under the detectives' lounge comment!", 'good');
       },
       (e: unknown) => {
         setSharing(false);
@@ -669,7 +722,9 @@ function Results({
     <main className="al-app">
       <header className="al-top">
         <span className="al-top__left">
-          <Logo sub={`Case #${pc.number}`} />
+          <Logo
+            sub={`Case #${pc.number}${pc.mode === 'hard' ? ' · Hard' : ''}`}
+          />
           <HelpButton />
         </span>
         {data.stats && data.stats.streak > 0 && (
@@ -716,6 +771,17 @@ function Results({
           </div>
         </div>
       </section>
+
+      {otherOpen && (
+        <button
+          className={`al-btn al-btn--wide ${other === 'hard' ? 'al-btn--red' : 'al-btn--ink'}`}
+          onClick={() => onMode(other)}
+        >
+          {other === 'hard'
+            ? '🔥 Up for a harder one? Play Hard mode (6 suspects)'
+            : "🗂️ Try today's Easy case too"}
+        </button>
+      )}
 
       <section className="al-card">
         <div className="al-section-title">
@@ -898,3 +964,92 @@ const fmtDate = (d: string) =>
     day: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${d}T00:00:00Z`));
+
+/** Easy / Hard switch for today's case. */
+function ModeTabs({
+  data,
+  onMode,
+}: {
+  data: TodayResponse;
+  onMode: (m: Mode) => void;
+}) {
+  const mark = (m: Mode) =>
+    data.modes[m] === 'solved'
+      ? ' ✓'
+      : data.modes[m] === 'failed'
+        ? ' ✗'
+        : data.modes[m] === 'playing'
+          ? ' …'
+          : '';
+  return (
+    <div className="al-modes" role="tablist" aria-label="Difficulty">
+      {(['easy', 'hard'] as const).map((m) => (
+        <button
+          key={m}
+          role="tab"
+          aria-selected={data.case.mode === m}
+          className={`al-mode${data.case.mode === m ? ' is-on' : ''} al-mode--${m}`}
+          onClick={() => data.case.mode !== m && onMode(m)}
+        >
+          <b>
+            {m === 'easy' ? 'Easy' : 'Hard'}
+            {mark(m)}
+          </b>
+          <span>
+            {m === 'easy' ? '5 suspects' : '6 suspects · trickier clues'}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * The moment of truth: the case file flips over to the thief's mugshot and a
+ * stamp slams down. CSS only, so it costs nothing to load.
+ */
+function Reveal({ data, onDone }: { data: TodayResponse; onDone: () => void }) {
+  const pc = data.case;
+  const st = data.state;
+  const solved = st.status === 'solved';
+  const thief = pc.suspects.find((s) => s.id === data.reveal?.thiefId);
+  useEffect(() => {
+    const t = window.setTimeout(onDone, 4200);
+    return () => window.clearTimeout(t);
+  }, [onDone]);
+  return (
+    <div
+      className="al-reveal"
+      onClick={onDone}
+      role="dialog"
+      aria-label="Verdict"
+    >
+      <div className="al-reveal__card">
+        <div className="al-reveal__face al-reveal__back">
+          <span>CASE FILE</span>
+          <b>#{pc.number}</b>
+          <i>CONFIDENTIAL</i>
+        </div>
+        <div className="al-reveal__face al-reveal__front">
+          {thief && (
+            <div className="al-mugshot" data-name={thief.name.toUpperCase()}>
+              <Portrait s={thief} size={150} />
+            </div>
+          )}
+          <p className="al-reveal__line">
+            {thief ? `${thief.name} took ${pc.item}.` : ''}
+          </p>
+          <p className="al-reveal__score">
+            {solved
+              ? `${st.score} pts · ${rankTitle(st.score ?? 0, true)}`
+              : 'The thief got away'}
+          </p>
+          <span className={`al-reveal__stamp${solved ? '' : ' is-cold'}`}>
+            {solved ? 'GUILTY' : 'COLD CASE'}
+          </span>
+        </div>
+      </div>
+      <p className="al-reveal__tap">Tap to see the full report</p>
+    </div>
+  );
+}

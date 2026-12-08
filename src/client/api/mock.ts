@@ -28,6 +28,7 @@ import {
   unlock,
   type StoredPlay,
 } from '../../shared/engine';
+import type { Mode } from '../../shared/case';
 import { ApiError, type Api } from './http';
 
 const params = new URLSearchParams(window.location.search);
@@ -40,13 +41,14 @@ export const mockDate = (): string => {
   return dateKey(Date.now());
 };
 
-const KEY = (date: string) => `alibi-mock:play:${date}`;
+const KEY = (date: string, mode: Mode = 'easy') =>
+  `alibi-mock:play:${date}${mode === 'hard' ? ':hard' : ''}`;
 const STATS = 'alibi-mock:stats';
 const ME = 'you';
 
-const load = (date: string): StoredPlay => {
+const load = (date: string, mode: Mode = 'easy'): StoredPlay => {
   try {
-    const raw = localStorage.getItem(KEY(date));
+    const raw = localStorage.getItem(KEY(date, mode));
     return raw
       ? { ...emptyPlay(), ...(JSON.parse(raw) as StoredPlay) }
       : emptyPlay();
@@ -54,8 +56,8 @@ const load = (date: string): StoredPlay => {
     return emptyPlay();
   }
 };
-const save = (date: string, p: StoredPlay) =>
-  localStorage.setItem(KEY(date), JSON.stringify(p));
+const save = (date: string, mode: Mode, p: StoredPlay) =>
+  localStorage.setItem(KEY(date, mode), JSON.stringify(p));
 
 const readStats = (): PlayerStats => {
   try {
@@ -169,40 +171,47 @@ const wrapRule = <T>(fn: () => T): T => {
 };
 
 export const mockApi: Api = {
-  async today() {
+  async today(mode) {
     const date = mockDate();
-    const cf = caseForDate(date);
-    const p = load(date);
+    const cf = caseForDate(date, mode);
+    const p = load(date, mode);
+    const other: Mode = mode === 'hard' ? 'easy' : 'hard';
     const closed = p.finishedAt !== null;
     const res: TodayResponse = {
       status: 'ok',
       serverTime: new Date().toISOString(),
-      case: publicCase(date),
+      case: publicCase(date, mode),
       state: toState(cf, p),
       reveal: closed ? reveal(cf) : null,
-      summary: closed ? summaryFor(date, p) : null,
+      summary: closed ? summaryFor(date + mode, p) : null,
       username: ME,
       stats: readStats(),
-      closedCount: summaryFor(date, p).players,
+      closedCount: summaryFor(date + mode, p).players,
       nextCaseAt: nextCaseAt(Date.now()),
+      modes: {
+        [mode]: toState(cf, p).status,
+        [other]: toState(caseForDate(date, other), load(date, other)).status,
+      } as TodayResponse['modes'],
     };
-    return wait(res, 350);
+    return wait(res, 300);
   },
-  async start(date) {
-    const p = start(load(date), Date.now());
-    save(date, p);
-    return wait({ status: 'ok', state: toState(caseForDate(date), p) });
+  async start(date, mode) {
+    const p = start(load(date, mode), Date.now());
+    save(date, mode, p);
+    return wait({ status: 'ok', state: toState(caseForDate(date, mode), p) });
   },
-  async hint(date) {
-    const cf = caseForDate(date);
-    const p = wrapRule(() => unlock(cf, load(date), Date.now()));
-    save(date, p);
+  async hint(date, mode) {
+    const cf = caseForDate(date, mode);
+    const p = wrapRule(() => unlock(cf, load(date, mode), Date.now()));
+    save(date, mode, p);
     return wait({ status: 'ok', state: toState(cf, p) }, 450);
   },
-  async accuse(date, suspectId) {
-    const cf = caseForDate(date);
-    const r = wrapRule(() => accuse(cf, load(date), suspectId, Date.now()));
-    save(date, r.play);
+  async accuse(date, mode, suspectId) {
+    const cf = caseForDate(date, mode);
+    const r = wrapRule(() =>
+      accuse(cf, load(date, mode), suspectId, Date.now())
+    );
+    save(date, mode, r.play);
     const closed = r.play.finishedAt !== null;
     return wait(
       {
@@ -210,10 +219,10 @@ export const mockApi: Api = {
         correct: r.correct,
         state: toState(cf, r.play),
         reveal: closed ? reveal(cf) : null,
-        summary: closed ? summaryFor(date, r.play) : null,
+        summary: closed ? summaryFor(date + mode, r.play) : null,
         stats: closed ? finishStats(r.play) : null,
       },
-      700
+      600
     );
   },
   async share() {
@@ -223,5 +232,6 @@ export const mockApi: Api = {
 
 /** Dev panel helpers. */
 export function resetMockDay(): void {
-  localStorage.removeItem(KEY(mockDate()));
+  localStorage.removeItem(KEY(mockDate(), 'easy'));
+  localStorage.removeItem(KEY(mockDate(), 'hard'));
 }

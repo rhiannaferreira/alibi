@@ -43,6 +43,7 @@ export const K = {
   player: (uid: string) => `alibi:player:${uid}`,
   names: 'alibi:names',
   post: (date: string) => `alibi:post:${date}`,
+  pin: (postId: string) => `alibi:pin:${postId}`,
   shared: (date: string, uid: string) => `alibi:shared:${date}:${uid}`,
 };
 
@@ -93,6 +94,8 @@ const packed = (score: number, seconds: number) =>
 
 /** Called once, when a player's case closes. */
 export async function recordFinish(
+  /** Storage key for the case: the date, plus ":hard" for Hard mode. */
+  ck: string,
   date: string,
   viewer: Viewer,
   p: StoredPlay
@@ -100,22 +103,22 @@ export async function recordFinish(
   const secs = secondsTaken(p);
   const score = p.solved ? scoreFor(p.extrasUsed, p.wrong.length) : 0;
   await redis.hSet(K.names, { [viewer.userId]: viewer.username });
-  await redis.hIncrBy(K.day(date), 'players', 1);
+  await redis.hIncrBy(K.day(ck), 'players', 1);
   if (p.solved) {
-    await redis.hIncrBy(K.day(date), 'solved', 1);
-    await redis.hIncrBy(K.day(date), `hints${p.extrasUsed}`, 1);
-    await redis.zAdd(K.board(date), {
+    await redis.hIncrBy(K.day(ck), 'solved', 1);
+    await redis.hIncrBy(K.day(ck), `hints${p.extrasUsed}`, 1);
+    await redis.zAdd(K.board(ck), {
       member: viewer.userId,
       score: packed(score, secs),
     });
-    await redis.hSet(K.play(date, viewer.userId) + ':meta', {
+    await redis.hSet(K.play(ck, viewer.userId) + ':meta', {
       score: String(score),
       seconds: String(secs),
       extrasUsed: String(p.extrasUsed),
       wrong: String(p.wrong.length),
     });
   } else {
-    await redis.hIncrBy(K.day(date), 'failed', 1);
+    await redis.hIncrBy(K.day(ck), 'failed', 1);
   }
 
   // stats + streak (a streak counts consecutive days with a solved case)
@@ -131,14 +134,18 @@ export async function recordFinish(
       'streak',
       'maxStreak',
     ]);
-    const streak = last === addDays(date, -1) ? Number(cur ?? 0) + 1 : 1;
+    // Solving both modes on one day counts once.
+    const streak =
+      last === date
+        ? Number(cur ?? 1)
+        : last === addDays(date, -1)
+          ? Number(cur ?? 0) + 1
+          : 1;
     await redis.hSet(pk, {
       lastSolved: date,
       streak: String(streak),
       maxStreak: String(Math.max(streak, Number(max ?? 0))),
     });
-  } else {
-    await redis.hSet(pk, { streak: '0' });
   }
 }
 

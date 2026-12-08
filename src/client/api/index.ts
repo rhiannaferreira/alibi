@@ -27,9 +27,9 @@ function impl(): Promise<Api> {
 }
 
 export const api: Api = {
-  today: () => impl().then((a) => a.today()),
-  start: (d) => impl().then((a) => a.start(d)),
-  hint: (d) => impl().then((a) => a.hint(d)),
-  accuse: (d, id) => impl().then((a) => a.accuse(d, id)),
-  share: (d) => impl().then((a) => a.share(d)),
+  today: (m) => impl().then((a) => a.today(m)),
+  start: (d, m) => impl().then((a) => a.start(d, m)),
+  hint: (d, m) => impl().then((a) => a.hint(d, m)),
+  accuse: (d, m, id) => impl().then((a) => a.accuse(d, m, id)),
+  share: (d, m) => impl().then((a) => a.share(d, m)),
 };

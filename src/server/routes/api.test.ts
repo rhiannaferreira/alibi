@@ -114,3 +114,24 @@ test('a case opened before midnight is still the one you finish after midnight',
     Date.now = realNow;
   }
 });
+
+test('easy and hard are separate cases with separate progress', async () => {
+  const easy = await json<TodayResponse>(await api.request('/case/today'));
+  const hard = await json<TodayResponse>(
+    await api.request('/case/today?mode=hard')
+  );
+  expect(easy.case.suspects).toHaveLength(5);
+  expect(hard.case.suspects).toHaveLength(6);
+  expect(hard.case.mode).toBe('hard');
+  const date = hard.case.date;
+  const hcf = caseForDate(date, 'hard');
+  const r = await json<AccuseResponse>(
+    await post('/case/accuse', { date, mode: 'hard', suspectId: thiefId(hcf) })
+  );
+  expect(r.correct).toBe(true);
+  expect(r.summary?.solved).toBe(1);
+  const after = await json<TodayResponse>(await api.request('/case/today'));
+  expect(after.state.status).toBe('new');
+  expect(after.modes).toEqual({ easy: 'new', hard: 'solved' });
+  expect(after.closedCount).toBe(0);
+});

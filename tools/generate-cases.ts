@@ -13,11 +13,12 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   COLORS,
-  REGIONS,
+  regionSpots,
   WEARABLES,
   type CaseFile,
   type Clue,
   type Color,
+  type Mode,
   type Region,
   type Scene,
   type Suspect,
@@ -601,6 +602,40 @@ const SEEDS: Seed[] = [
   },
 ];
 
+/** The sixth suspect each Hard case adds, by seed order. */
+const HARD_EXTRAS: [string, string][] = [
+  ['Rocco', 'Usher. Has seen everything twice.'],
+  ['Mabel', 'Bus driver on her break. Knows every rider.'],
+  ['Teddy', 'Lifeguard trainee. Very serious about it.'],
+  ['Lottie', 'Wedding singer. Will not stop humming.'],
+  ['Gideon', 'Gate agent. Suspiciously calm.'],
+  ['Sunny', 'Park ranger. Brought a whistle.'],
+  ['Brock', 'Pool cleaner. Knows where everything ends up.'],
+  ['Pearl', 'Projectionist. Watches from the booth.'],
+  ['Ozzie', 'Has a briefcase. Never opens it.'],
+  ['Wanda', 'Selling hot dogs. Excellent memory for faces.'],
+  ['Basil', 'Short-order cook. Sees the whole counter.'],
+  ['Clara', 'Librarian. Hears every whisper.'],
+  ['Jett', 'Street magician. Things just vanish around him.'],
+  ['Freya', 'Costume designer. Has many pockets.'],
+  ['Monty', 'Retired fisherman. Tells long stories.'],
+  ['Ines', 'Lifeguard. Bored.'],
+  ['Barnaby', 'Ring bearer, age 41.'],
+  ['Kenji', 'Plane spotter. Has binoculars.'],
+  ['Matilda', 'Scout leader. Counting heads.'],
+  ['Desmond', 'Pool party DJ. Takes requests.'],
+  ['Flora', 'Waitress. Refills everyone, notices everything.'],
+  ['Archie', 'Night janitor. Has keys to everything.'],
+  ['Selma', 'Conductor. Punches every ticket.'],
+  ['Vito', 'Prop master. Missing a fake mustache.'],
+  ['Juno', 'Has a dog in her backpack.'],
+  ['Pip', 'Lost and found volunteer. Convenient.'],
+  ['Rosalind', "The bride's grandmother. Sees all."],
+  ['Thaddeus', 'Pilot in a hurry. Or is he?'],
+  ['Lyra', 'Stargazer. Was looking up the whole time.'],
+  ['Cosmo', 'Pool inflatable salesman.'],
+];
+
 // ---------------------------------------------------------------------------
 
 function mulberry32(a: number) {
@@ -652,19 +687,25 @@ function shuffle<T>(rnd: () => number, a: T[]): T[] {
   return b;
 }
 
-function rollSuspects(rnd: () => number, seed: Seed): Suspect[] {
+function rollSuspects(
+  rnd: () => number,
+  people: [string, string][]
+): Suspect[] {
+  const n = people.length;
+  const idx = [...Array(n).keys()];
   for (;;) {
-    // four colors, one of them worn twice
-    const four = shuffle(rnd, [...COLORS]).slice(0, 4);
-    const colors: Color[] = shuffle(rnd, [...four, four[0]!]);
+    // n-1 colors (some repeated) so color clues can talk about groups
+    const base = shuffle(rnd, [...COLORS]).slice(0, n - 1);
+    const colors: Color[] = shuffle(rnd, [...base, base[0]!]);
     const wear: Record<string, boolean[]> = {};
     for (const w of WEARABLES) {
       const k = rnd() < 0.5 ? 2 : rnd() < 0.5 ? 1 : 3;
-      const on = shuffle(rnd, [0, 1, 2, 3, 4]).slice(0, k);
-      wear[w] = [0, 1, 2, 3, 4].map((i) => on.includes(i));
+      const on = shuffle(rnd, idx).slice(0, k);
+      wear[w] = idx.map((i) => on.includes(i));
     }
-    const styles = shuffle(rnd, STYLES);
-    const suspects = seed.people.map(([name, blurb], i): Suspect => ({
+    const styles =
+      n > 5 ? shuffle(rnd, [...STYLES, ...STYLES]) : shuffle(rnd, STYLES);
+    const suspects = people.map(([name, blurb], i): Suspect => ({
       id: name.toLowerCase(),
       name,
       blurb,
@@ -679,7 +720,7 @@ function rollSuspects(rnd: () => number, seed: Seed): Suspect[] {
     const sigs = new Set(
       suspects.map((s) => `${s.color}${+s.hat}${+s.glasses}${+s.scarf}`)
     );
-    if (sigs.size === 5) return suspects;
+    if (sigs.size === n) return suspects;
   }
 }
 
@@ -694,6 +735,8 @@ function allTraits(): Trait[] {
 /** Every true clue about this seating, with some obviously dull ones removed. */
 function candidateClues(ctx: SolveContext, pos: number[]): Clue[] {
   const { suspects } = ctx;
+  const n = suspects.length;
+  const hard = n > 5;
   const traits = allTraits();
   const whos: Who[] = suspects.map((s) => ({ kind: 'suspect', id: s.id }));
   for (const t of traits) {
@@ -705,12 +748,14 @@ function candidateClues(ctx: SolveContext, pos: number[]): Clue[] {
   const withThief: Who[] = [...people, { kind: 'thief' }];
   const out: Clue[] = [];
   for (const who of people) {
-    for (let spot = 0; spot < 5; spot++) {
+    for (let spot = 0; spot < n; spot++) {
       if (spot === ctx.crimeSpot) continue; // "X was in seat C" names the thief
       out.push({ type: 'at', who, spot, not: false });
       out.push({ type: 'at', who, spot, not: true });
     }
-    for (const region of Object.keys(REGIONS) as Region[])
+    for (const region of (
+      ['end', 'middle', 'inner', 'left2', 'right2'] as Region[]
+    ).filter((r) => regionSpots(r, n).length > 0))
       for (const not of [false, true])
         out.push({ type: 'region', who, region, not });
   }
@@ -734,7 +779,19 @@ function candidateClues(ctx: SolveContext, pos: number[]): Clue[] {
       out.push({ type: 'pairNextTo', trait: t, not: true });
     }
     if (m >= 2 && m <= 3) out.push({ type: 'thiefIs', trait: t });
+    if (hard && m >= 2 && m <= 3)
+      for (const of of withThief)
+        for (let count = 0; count <= m; count++)
+          out.push({ type: 'countLeft', trait: t, of, count });
   }
+  if (hard)
+    for (const who of withThief)
+      for (const a of withThief)
+        for (const b of withThief) {
+          const ids = [who, a, b].map((x) => JSON.stringify(x));
+          if (new Set(ids).size < 3 || ids[1]! > ids[2]!) continue;
+          out.push({ type: 'between', who, a, b });
+        }
   // keep only true clues, drop symmetric duplicates of nextTo/gap
   const seen = new Set<string>();
   return out.filter((c) => {
@@ -773,8 +830,10 @@ function pickStart(
   cands: Clue[],
   k: number
 ): Clue[] | null {
+  const hard = ctx.suspects.length > 5;
   const pool = cands.filter(
-    (c) => thiefCount(ctx, [c]) >= 3 && !(c.type === 'at' && !c.not)
+    (c) =>
+      thiefCount(ctx, [c]) >= (hard ? 4 : 3) && !(c.type === 'at' && !c.not)
   );
   let best: { clues: Clue[]; score: number } | null = null;
   for (let tries = 0; tries < 60000; tries++) {
@@ -783,6 +842,11 @@ function pickStart(
     if (types.size < k - 1) continue;
     if (pick.filter(mentionsThief).length > 1) continue;
     if (pick.filter((c) => c.type === 'thiefIs').length > 0 && k === 3)
+      continue;
+    if (
+      hard &&
+      !pick.some((c) => c.type === 'between' || c.type === 'countLeft')
+    )
       continue;
     if (thiefCount(ctx, pick) !== 1) continue;
     let needed = true;
@@ -823,7 +887,13 @@ function pickExtras(
     const t1 = thiefCount(ctx, pick.slice(0, 1));
     const t2 = thiefCount(ctx, pick.slice(0, 2));
     const t3 = thiefCount(ctx, pick);
-    if (!(t1 === 4 && t2 === 3 && t3 === 2)) continue;
+    const n = ctx.suspects.length;
+    if (
+      n === 5
+        ? !(t1 === 4 && t2 === 3 && t3 === 2)
+        : !(t1 < n && t2 < t1 && t3 < t2 && t3 === 2)
+    )
+      continue;
     // each hint should also make the full puzzle tighter
     const s0 = solve(ctx, start).seatings.length;
     const s1 = solve(ctx, [...start, ...pick.slice(0, 1)]).seatings.length;
@@ -836,35 +906,58 @@ function pickExtras(
   return null;
 }
 
-function build(seed: Seed): CaseFile {
+/** Hard cases have six people and their own crime spot; fix the story to match. */
+function hardStory(story: string, scene: Scene, spot: number): string {
+  const re = new RegExp(`(${scene.spotNoun}) [A-E]\\b`);
+  return story
+    .replace(re, `$1 ${scene.spotLabels[spot]}`)
+    .replace(/\bFive\b/g, 'Six')
+    .replace(/\bfive\b/g, 'six');
+}
+
+function build(seed: Seed, mode: Mode, index: number): CaseFile {
+  const hard = mode === 'hard';
+  const people: [string, string][] = hard
+    ? [...seed.people, HARD_EXTRAS[index % HARD_EXTRAS.length]!]
+    : seed.people;
+  const n = people.length;
+  const scene: Scene = hard
+    ? { ...seed.scene, spotLabels: ['A', 'B', 'C', 'D', 'E', 'F'] }
+    : seed.scene;
+  const crimeSpot = hard ? (hashStr(seed.id) % 4) + 1 : seed.crimeSpot;
   for (let attempt = 0; attempt < 50; attempt++) {
-    const rnd = mulberry32(hashStr(seed.id) + attempt * 7919);
-    const suspects = rollSuspects(rnd, seed);
-    const pos = shuffle(rnd, [0, 1, 2, 3, 4]); // pos[suspect] = spot
-    const ctx: SolveContext = { suspects, crimeSpot: seed.crimeSpot };
+    const rnd = mulberry32(
+      hashStr(hard ? `${seed.id}:hard` : seed.id) + attempt * 7919
+    );
+    const suspects = rollSuspects(rnd, people);
+    const pos = shuffle(rnd, [...Array(n).keys()]); // pos[suspect] = spot
+    const ctx: SolveContext = { suspects, crimeSpot };
     const cands = candidateClues(ctx, pos);
-    const start = pickStart(rnd, ctx, cands, seed.start);
+    const start =
+      pickStart(rnd, ctx, cands, hard ? 4 : seed.start) ??
+      (hard ? pickStart(rnd, ctx, cands, 5) : null);
     if (!start) continue;
     const extras = pickExtras(rnd, ctx, cands, start);
     if (!extras) continue;
     const seating: string[] = [];
     pos.forEach((spot, i) => (seating[spot] = suspects[i]!.id));
-    const thief = suspects[pos.indexOf(seed.crimeSpot)]!;
+    const thief = suspects[pos.indexOf(crimeSpot)]!;
     const full = solve(ctx, start);
-    const where = `${seed.scene.spotPrep} ${seed.scene.spotNoun} ${seed.scene.spotLabels[seed.crimeSpot]}`;
+    const where = `${scene.spotPrep} ${scene.spotNoun} ${scene.spotLabels[crimeSpot]}`;
     const explanation =
       full.seatings.length === 1
         ? `The clues only fit one seating, and it puts ${thief.name} ${where}, right where ${seed.item} was.`
         : `The clues leave a little wiggle room in the seating, but every arrangement that fits them puts ${thief.name} ${where}, right where ${seed.item} was.`;
     return {
-      id: seed.id,
+      id: hard ? `${seed.id}-hard` : seed.id,
+      mode,
       title: seed.title,
-      story: seed.story,
+      story: hard ? hardStory(seed.story, scene, crimeSpot) : seed.story,
       item: seed.item,
       itemEmoji: seed.itemEmoji,
-      scene: seed.scene,
+      scene,
       suspects,
-      crimeSpot: seed.crimeSpot,
+      crimeSpot,
       startClues: start,
       extraClues: extras,
       seating,
@@ -874,8 +967,9 @@ function build(seed: Seed): CaseFile {
   throw new Error(`Could not build ${seed.id}`);
 }
 
-const cases = SEEDS.map(build);
-for (const c of cases) {
+const cases = SEEDS.map((s, i) => build(s, 'easy', i));
+const hardCases = SEEDS.map((s, i) => build(s, 'hard', i));
+for (const c of [...cases, ...hardCases]) {
   console.log(
     `\n# ${c.title} (${c.startClues.length} clues) thief=${c.seating[c.crimeSpot]}`
   );
@@ -898,9 +992,13 @@ const out = `// Generated by tools/generate-cases.ts. Edit the seeds there, not 
 import type { CaseFile } from './case';
 
 export const CASES: readonly CaseFile[] = ${JSON.stringify(cases, null, 2)};
+
+export const HARD_CASES: readonly CaseFile[] = ${JSON.stringify(hardCases, null, 2)};
 `;
 const target = fileURLToPath(
   new URL('../src/shared/cases.ts', import.meta.url)
 );
 writeFileSync(target, out);
-console.log(`\nWrote ${cases.length} cases to ${target}`);
+console.log(
+  `\nWrote ${cases.length} easy + ${hardCases.length} hard cases to ${target}`
+);
