@@ -124,3 +124,16 @@ export function Countdown({ to }: { to: string }) {
     </span>
   );
 }
+
+export function HelpButton() {
+  return (
+    <button
+      className="al-help-btn"
+      onClick={() => window.dispatchEvent(new Event('alibi:help'))}
+      aria-label="How to play"
+      title="How to play"
+    >
+      ?
+    </button>
+  );
+}

@@ -89,7 +89,7 @@ export function Scene({
                     y={SPOT_Y - 2}
                     textAnchor="middle"
                     fontSize={64}
-                    opacity={solved ? 1 : 0.55}
+                    opacity={solved ? 1 : 0.8}
                   >
                     {pc.itemEmoji}
                   </text>

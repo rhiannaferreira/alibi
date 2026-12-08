@@ -17,7 +17,14 @@ import {
   WRONG_COST,
 } from '../shared/engine';
 import { api, ApiError, USE_MOCKS } from './api';
-import { Countdown, Logo, SuspectCard, useElapsed } from './components/Bits';
+import {
+  Countdown,
+  HelpButton,
+  Logo,
+  SuspectCard,
+  useElapsed,
+} from './components/Bits';
+import { Help } from './components/Help';
 import { Portrait } from './components/Portrait';
 import { Scene } from './components/Scene';
 
@@ -35,6 +42,12 @@ export function App() {
   const [data, setData] = useState<TodayResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<Toast>(null);
+  const [help, setHelp] = useState(false);
+  useEffect(() => {
+    const open = () => setHelp(true);
+    window.addEventListener('alibi:help', open);
+    return () => window.removeEventListener('alibi:help', open);
+  }, []);
   const toastTimer = useRef<number | undefined>(undefined);
 
   const say = useCallback(
@@ -47,13 +60,23 @@ export function App() {
   );
 
   const load = useCallback(() => {
-    api
-      .today()
-      .then(setData, (e: unknown) =>
+    api.today().then(
+      (d) => {
+        setData(d);
+        if (d.state.status !== 'new') return;
+        try {
+          if (localStorage.getItem('alibi:seenHelp')) return;
+          localStorage.setItem('alibi:seenHelp', '1');
+        } catch {
+          return;
+        }
+        setHelp(true);
+      },
+      (e: unknown) =>
         setError(
           e instanceof ApiError ? e.message : 'Could not open the case file.'
         )
-      );
+    );
   }, []);
   useEffect(load, [load]);
 
@@ -100,6 +123,7 @@ export function App() {
       ) : (
         <Results data={data} say={say} />
       )}
+      {help && <Help onClose={() => setHelp(false)} />}
       {USE_MOCKS && DevPanel && (
         <Suspense fallback={null}>
           <DevPanel />
@@ -140,7 +164,10 @@ function Intro({
   return (
     <main className="al-app">
       <header className="al-top">
-        <Logo sub={`Case #${pc.number}`} />
+        <span className="al-top__left">
+          <Logo sub={`Case #${pc.number}`} />
+          <HelpButton />
+        </span>
         {data.stats && data.stats.streak > 0 && (
           <span className="al-pill">🔥 {data.stats.streak}-day streak</span>
         )}
@@ -359,7 +386,10 @@ function Play({
   return (
     <main className="al-app">
       <header className="al-top">
-        <Logo sub={`Case #${pc.number}`} />
+        <span className="al-top__left">
+          <Logo sub={`Case #${pc.number}`} />
+          <HelpButton />
+        </span>
         <div className="al-pills">
           <span className="al-pill" aria-label="Time">
             ⏱ {formatSeconds(elapsed)}
@@ -638,7 +668,10 @@ function Results({
   return (
     <main className="al-app">
       <header className="al-top">
-        <Logo sub={`Case #${pc.number}`} />
+        <span className="al-top__left">
+          <Logo sub={`Case #${pc.number}`} />
+          <HelpButton />
+        </span>
         {data.stats && data.stats.streak > 0 && (
           <span className="al-pill">🔥 {data.stats.streak}-day streak</span>
         )}

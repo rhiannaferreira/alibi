@@ -2021,3 +2021,135 @@ body {
     font-size: 15px;
   }
 }
+
+/* ---------- handbook ---------- */
+
+.al-help {
+  max-height: 88vh;
+  overflow-y: auto;
+  font-family: var(--mono);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.al-help__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.al-help h4 {
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 16px 0 8px;
+  border-bottom: 2px dashed var(--line);
+  padding-bottom: 4px;
+}
+
+.al-help p {
+  font-family: var(--mono);
+  color: var(--ink);
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.al-help__rules,
+.al-help__steps {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.al-help__example {
+  background: var(--manila);
+  padding: 10px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.al-help__example .al-clue {
+  cursor: default;
+  font-size: 14.5px;
+}
+
+.al-help__example .al-help__setup {
+  margin: 0 0 4px;
+}
+
+.al-help__steps {
+  margin-top: 6px;
+}
+
+.al-help__score,
+.al-help__tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.al-help__score li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0;
+}
+
+.al-help__score b {
+  font-family: var(--type);
+  font-weight: 400;
+  color: var(--red);
+}
+
+.al-help .al-btn {
+  margin-top: 16px;
+}
+
+.al-help-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: #f6ecd6;
+  font-family: var(--type);
+  font-size: 18px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  flex: none;
+}
+
+.al-top__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* the splash photo scales to whatever height the feed gives us */
+.al-splash__photo {
+  display: block;
+  width: min(100%, calc((100vh - 270px) * 2.3));
+  flex: none;
+}
+
+.al-splash__photo .al-scene,
+.al-splash__scene .al-splash__photo .al-scene {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+@media (max-height: 470px) {
+  .al-splash__photo {
+    width: min(100%, calc((100vh - 200px) * 2.3));
+  }
+}
