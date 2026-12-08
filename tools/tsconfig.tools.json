@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../dist/types/gen",
+    "tsBuildInfoFile": "../dist/types/gen/tsconfig.tsbuildinfo",
+    "types": [
+      "node"
+    ],
+    "rootDir": ".."
+  },
+  "include": [
+    "./generate-cases.ts",
+    "../src/shared/**/*"
+  ],
+  "exclude": [
+    "../src/shared/**/*.test.ts"
+  ]
+}
